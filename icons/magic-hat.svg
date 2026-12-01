@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Magic Hat</title>
+  <defs>
+    <radialGradient id="background" cx=".5" cy=".55" r=".65">
+      <stop stop-color="#542575"/>
+      <stop offset="1" stop-color="#140b2e"/>
+    </radialGradient>
+    <linearGradient id="crown" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#140b2e"/>
+      <stop offset=".46" stop-color="#392261"/>
+      <stop offset="1" stop-color="#1b1039"/>
+    </linearGradient>
+    <linearGradient id="brim" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#623374"/>
+      <stop offset=".53" stop-color="#271641"/>
+      <stop offset="1" stop-color="#34436e"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h512v512H0z"/>
+  <g id="symbol" transform="translate(-89.6 -89.6) scale(1.35)">
+    <path fill="#5fd6ff" d="M351 182l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/>
+    <path fill="#ffd36b" d="M159 208l5 15 16 1-13 10 4 16-12-9-13 9 4-16-13-10 16-1z"/>
+    <ellipse cx="256" cy="331" rx="125" ry="25" fill="#ff5ccf" opacity=".19"/>
+    <path d="M171 279c-29 3-44 12-44 23 0 19 58 38 129 38s129-19 129-38c0-11-15-20-44-23z" fill="#180e31"/>
+    <ellipse cx="256" cy="298" rx="129" ry="32" fill="url(#brim)"/>
+    <path d="M166 233h180l-17 63c-25 28-121 28-146 0z" fill="url(#crown)"/>
+    <path d="M177 275c31 21 127 21 158 0l-6 21c-25 28-121 28-146 0z" fill="#e32f74"/>
+    <ellipse cx="256" cy="235" rx="91" ry="25" fill="#744779"/>
+    <ellipse cx="256" cy="234" rx="85" ry="20" fill="#140b2e"/>
+    <path d="M227 241c-15-20-34-72-23-90 11-18 36 11 47 43 7 19 10 37 9 49-10 1-23 0-33-2z" fill="#f4efff"/>
+    <path d="M228 233c-11-15-27-58-19-69 7-11 24 11 33 35 6 16 9 28 9 38z" fill="#ef9fc9"/>
+    <path d="M255 243c-2-29 3-82 24-105 15-17 27-6 26 15 0 28-17 72-29 88-6 2-14 3-21 2z" fill="#fff8ec"/>
+    <path d="M263 237c-2-23 4-63 19-83 9-12 16-7 15 5-1 25-16 60-26 77z" fill="#ffafcf"/>
+    <path d="M173 238c24 25 142 30 166 0-24 34-142 32-166 0z" fill="#a4578a"/>
+  </g>
+</svg>
