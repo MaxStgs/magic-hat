@@ -316,6 +316,7 @@ let musicTimer = 0, musicBeat = 0, nextBeat = 0;
 const chords = [[57,60,64,71],[53,57,60,64],[48,55,59,64],[55,59,62,69]];
 const musicStep = .47;
 let muted = read('muted', false);
+const constellationTimeout = 10_000;
 let lastJingle = 0;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value,min,max) => Math.max(min, Math.min(max,value));
@@ -968,7 +969,7 @@ function checkSegment(ax,ay,bx,by,now,record=true) {
       hit=(-dot-Math.sqrt(discriminant))/d2;
       if(hit<start||hit>1) break;
     }
-    if(!progress) deadline=now+4000;
+    if(!progress) deadline=now+constellationTimeout;
     if(options.soft&&!reduced.matches) {
       addTrace(star.x,star.y,now);
       if(progress) sealTrace(now);
@@ -1347,14 +1348,14 @@ function renderHistory() {
   byId('clear-history').disabled=!history.length;
 }
 function syncSound() {
-  const enabled=!muted&&audio?.state==='running';
-  soundButton.classList.toggle('sound-prompt',!muted&&!enabled);
+  const enabled=!muted;
+  soundButton.classList.toggle('sound-prompt',enabled&&audio?.state!=='running');
   soundButton.setAttribute('aria-pressed',String(enabled));
   soundButton.setAttribute('aria-label',enabled?'Выключить звук':'Включить звук');
   soundWaves.setAttribute('d',enabled?soundOnPath:'M4 10v4h4l5 4V6l-5 4H4zM17 10l5 5m0-5-5 5');
 }
 function toggleSound() {
-  muted=audio?.state==='running'?!muted:false;
+  muted=!muted;
   save('muted',muted);
   if(!muted) unlockAudio();
   syncAudio();
@@ -1463,8 +1464,16 @@ copyButton.addEventListener('click',async()=>{
   copyReset=setTimeout(()=>{copyButton.textContent='Скопировать ссылку для команды';},1800);
 });
 function autoAudio(event) {
-  if(!muted&&!event.target.closest('#sound-button')&&!(event.type==='keydown'&&event.code==='KeyM')) unlockAudio();
+  if(muted||audio?.state==='running'||event.target.closest('#sound-button')) return;
+  if(event.type==='keydown'&&event.code==='KeyM') return;
+  unlockAudio();
 }
+document.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='mouse') autoAudio(event);
+},true);
+document.addEventListener('pointerup',event=>{
+  if(event.pointerType!=='mouse') autoAudio(event);
+},true);
 document.addEventListener('click',autoAudio,true);
 document.addEventListener('keydown',event=>{
   autoAudio(event);
