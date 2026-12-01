@@ -177,6 +177,14 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 #history-list li{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:700px){.brand{top:max(13px,env(safe-area-inset-top));gap:7px}.brand-name{font-size:12px}.history-mini span{line-height:23px}}
 @media(max-width:380px){.set-save{grid-template-columns:1fr}}
+
+#start-dialog{width:min(390px,calc(100vw - 32px));margin:auto;padding:28px 25px 24px;
+  max-height:calc(100dvh - 32px);border:1px solid #dfe9ff55;border-radius:26px;
+  background:linear-gradient(155deg,#343b53,#172139 72%);color:#f8edf3;
+  box-shadow:inset 0 1px 1px #f4ecff50,0 18px 68px #070914ab;text-align:center}
+#start-dialog::backdrop{background:#080b1877}
+#start-dialog h1{font-size:clamp(23px,6vw,32px);line-height:1.13;margin:0 0 22px;font-family:Georgia,serif}
+#start-dialog button{font-size:15px;min-height:48px}
 </style>
 </head>
 <body>
@@ -240,6 +248,10 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <div class="vignette" aria-hidden="true"></div>
 </main>
 <canvas id="magic-canvas" aria-hidden="true"></canvas>
+<dialog id="start-dialog" aria-labelledby="start-title">
+  <h1 id="start-title">Нажми, чтобы начать</h1>
+  <button id="start-button" class="share-button" type="button" autofocus>Начать</button>
+</dialog>
 <div class="brand"><button id="help-button" class="icon-button" type="button" aria-label="О Magic Hat" aria-haspopup="dialog" aria-controls="help-dialog" aria-expanded="false">?</button><div class="brand-name">MAGIC HAT</div></div>
 <dialog id="help-dialog" aria-labelledby="help-title">
   <form method="dialog">
@@ -256,6 +268,12 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <label class="field"><span>Шкала оценок</span><select id="scale"><option value="default">0.5 · 1 · 2 · 3 · 5</option><option value="fib">Фибоначчи: 1–21</option><option value="tshirt">Футболки: XS–XL</option><option value="cto">Набор СТО</option><option value="custom">Свой набор</option></select></label><div id="custom-scale-field" hidden>
   <label class="field" id="saved-field" hidden><span>Сохранённые наборы</span><select id="saved-sets"><option value="">Выберите набор</option></select></label>
   <label class="field"><span>Значения своего набора</span><textarea id="custom-scale" rows="5" spellcheck="false" aria-describedby="custom-help"></textarea><small id="custom-help">По одному значению на строку. От 2 до 24 разных значений, до 120 символов каждое.</small></label>
+  <label class="field"><span>Порядок выбора</span>
+    <select id="draw-order" aria-describedby="draw-order-help">
+      <option value="random">Рандом</option><option value="deck">Колода без повторов</option><option value="cooldown">Без недавних</option>
+    </select>
+    <small id="draw-order-help"></small>
+  </label>
   <div class="set-save"><label class="field"><span>Название набора</span><input id="set-name" maxlength="40" placeholder="Например, для ретро" autocomplete="off"></label><button id="save-set" class="share-button" type="button">Сохранить набор</button></div>
   <p id="set-feedback" class="set-feedback" role="status" hidden></p>
 </div>
@@ -278,11 +296,22 @@ const scales = { default: ['0.5','1','2','3','5'], fib: ['1','2','3','5','8','13
   'ЕБАТЬ ЭТУ ОЦЕНКУ В РОТ',
   'В ДВА РАЗА БЫСТРЕЕ СДЕЛАЕШЬ',
   'ДА ТЕБЯ ИИ ЗАВТРА ЗАМЕНИТ',
-  'ДА ТУТ 7B МОДЕЛЬ СПРАВИТСЯ'
+  'ДА ТУТ 7B МОДЕЛЬ СПРАВИТСЯ',
+  'САМ УЙДЕШЬ ИЛИ ПОМОЧЬ?',
+  'ТЫ СЕЙЧАС ИЗ КАКОЙ ШЛЯПЫ ЭТУ ОЦЕНКУ ВЗЯЛ?',
+  'ВЫЙДИ',
+  "Я СЕЙЧАС HR'a ПОЗОВУ"
 ] };
-const defaults = { scale:'default', custom:'1\n2\n4\n8', mode:'stars', time:5, soft:true, dove:false, label:'ОЦЕНКА КОМАНДЫ' };
+const defaults = { scale:'default', custom:'1\n2\n4\n8', mode:'stars', time:5, soft:true, dove:false, draw:'deck', label:'ОЦЕНКА КОМАНДЫ' };
 const options = Object.assign({}, defaults, read('options', {}));
 const params = new URLSearchParams(location.search);
+const drawDescriptions={
+  random:'Каждый раз случайное значение. Два одинаковых результата подряд исключены.',
+  deck:'Каждое значение выпадет один раз, затем колода снова перемешается.',
+  cooldown:'Несколько последних результатов временно исключаются из выбора.'
+};
+function drawMode(value) { return Object.hasOwn(drawDescriptions,value)?value:defaults.draw; }
+options.draw=drawMode(options.draw);
 function parseCustom(value,legacy=false) {
   const values=value.split(legacy?',':/\r?\n/).map(entry=>entry.trim()).filter(Boolean);
   return values.length>=2&&values.length<=24&&values.every(entry=>Array.from(entry).length<=120)&&
@@ -293,7 +322,7 @@ const oldValues=parseCustom(options.custom,true);
 if(!options.custom.includes('\n')&&oldValues) options.custom=oldValues.join('\n');
 let savedSets=read('saved-sets',[]);
 if(!Array.isArray(savedSets)) savedSets=[];
-if (['scale','mode','time','label','soft','dove'].some(key => params.has(key))) {
+if (['scale','mode','time','label','soft','dove','draw'].some(key => params.has(key))) {
   Object.assign(options, defaults);
   const scale=params.get('scale');
   const shared=new URLSearchParams(location.hash.slice(1)).get('entries');
@@ -305,11 +334,16 @@ if (['scale','mode','time','label','soft','dove'].some(key => params.has(key))) 
   if (params.get('mode') === 'click') options.mode = 'click';
   options.soft = params.get('soft') !== '0';
   options.dove = params.get('dove') === '1';
+  options.draw = drawMode(params.get('draw'));
   if ([3,5,8,12].includes(Number(params.get('time')))) options.time = Number(params.get('time'));
   if (params.has('label')) options.label = Array.from(params.get('label')).slice(0,30).join('');
 }
 let history = read('history', []);
 let lastResult = history[0];
+let drawStates=read('draw-states',[]);
+if(!Array.isArray(drawStates)) drawStates=[];
+const startDialog=byId('start-dialog');
+let started=false;
 let audio, audioBus, masterBus, musicBus, noiseBuffer;
 let musicEnabled = read('music', true);
 let musicTimer = 0, musicBeat = 0, nextBeat = 0;
@@ -776,7 +810,7 @@ function setState(next, now, duration=0) {
   rabbit.classList.toggle('bye',next==='hiding');
 }
 function charge(now) {
-  if(state!=='idle') return;
+  if(!started||state!=='idle') return;
   deadline=0;setHover(false);
   const settling=options.soft&&progress>1&&!reduced.matches;
   setState('charging',now,settling?1040:700);
@@ -914,10 +948,43 @@ function emitFinale() {
       side*Math.cos(angle)*speed,Math.sin(angle)*speed-.23*speed,random(.58,1.48),random(10,31),i%4);
   }
 }
+function pickResult(values,mode) {
+  const choose=pool=>pool[Math.floor(Math.random()*pool.length)];
+  if(mode==='random') return choose(values.filter(value=>value!==lastResult));
+  const key=JSON.stringify([mode,options.scale,[...values].sort()]);
+  const previous=drawStates.find(state=>state.key===key);
+  let result,state;
+  if(mode==='deck') {
+    const remaining=previous?.remaining?.filter(value=>values.includes(value))||[];
+    if(!remaining.length) {
+      remaining.push(...values);
+      for(let i=remaining.length-1;i>0;i--) {
+        const j=Math.floor(Math.random()*(i+1));
+        [remaining[i],remaining[j]]=[remaining[j],remaining[i]];
+      }
+      const top=remaining.length-1;
+      if(remaining[top]===(previous?.last??lastResult)) {
+        const j=Math.floor(Math.random()*top);
+        [remaining[top],remaining[j]]=[remaining[j],remaining[top]];
+      }
+    }
+    result=remaining.pop();
+    state={key,remaining,last:result};
+  } else {
+    const cooldown=Math.min(4,Math.max(1,Math.floor(values.length/2)));
+    const recent=previous?.recent?.slice(0,cooldown)||[];
+    if(!recent.length&&values.includes(lastResult)) recent.push(lastResult);
+    result=choose(values.filter(value=>!recent.includes(value)));
+    state={key,recent:[result,...recent].slice(0,cooldown)};
+  }
+  drawStates=[state,...drawStates.filter(item=>item.key!==key)].slice(0,12);
+  save('draw-states',drawStates);
+  return result;
+}
 function reveal(now) {
   const values=options.scale==='custom'?parseCustom(options.custom)||scales.default:scales[options.scale]||scales.default;
-  const pool=values.filter(value=>value!==lastResult);
-  lastResult=pool[Math.floor(random(0,pool.length))];
+  const mode=options.scale==='cto'?'deck':options.scale==='custom'?options.draw:'random';
+  lastResult=pickResult(values,mode);
   history.unshift(lastResult); history=history.slice(0,20); save('history',history);
   renderHistory();
   const phrase=layoutResult(lastResult);
@@ -1301,6 +1368,7 @@ const scaleField=byId('scale'), customField=byId('custom-scale'), modeField=byId
 const durationField=byId('duration'), labelField=byId('label'), customGroup=byId('custom-scale-field');
 const help=byId('help-dialog'),helpButton=byId('help-button');
 const savedField=byId('saved-field'),savedSelect=byId('saved-sets'),setName=byId('set-name');
+const drawField=byId('draw-order'),drawHelp=byId('draw-order-help');
 const saveSetButton=byId('save-set'),setFeedback=byId('set-feedback');
 function refreshSavedSets(selected='') {
   savedSelect.replaceChildren(new Option('Выберите набор',''));
@@ -1313,7 +1381,7 @@ saveSetButton.addEventListener('click',()=>{
   if(!values) {customField.reportValidity();return;}
   if(!name) {setName.focus();return;}
   const index=savedSets.findIndex(set=>set.name.toLocaleLowerCase('ru')===name.toLocaleLowerCase('ru'));
-  const next=savedSets.slice(),entry={name,values};
+  const next=savedSets.slice(),entry={name,values,draw:drawMode(drawField.value)};
   if(index<0) next.push(entry);else next[index]=entry;
   if(!save('saved-sets',next)) {showSetFeedback('Хранилище недоступно. Набор не сохранён.');return;}
   savedSets=next;refreshSavedSets(String(index<0?next.length-1:index));
@@ -1322,7 +1390,7 @@ saveSetButton.addEventListener('click',()=>{
 savedSelect.addEventListener('change',()=>{
   if(savedSelect.value==='') return;
   const set=savedSets[Number(savedSelect.value)];
-  customField.value=set.values.join('\n');setName.value=set.name;
+  customField.value=set.values.join('\n');setName.value=set.name;drawField.value=drawMode(set.draw);
   updateSettings();setFeedback.hidden=true;
 });
 setName.addEventListener('input',()=>{setFeedback.hidden=true;validField();});
@@ -1370,6 +1438,8 @@ function teamUrl() {
   url.searchParams.set('label',options.label);
   url.searchParams.set('soft',options.soft?'1':'0');
   url.searchParams.set('dove',options.dove?'1':'0');
+  if(options.scale==='custom') url.searchParams.set('draw',options.draw);
+  else url.searchParams.delete('draw');
   return url;
 }
 function validField() {
@@ -1393,6 +1463,7 @@ function updateSettings() {
   if(options.soft!==softToggle.checked) resetTrace();
   options.soft=softToggle.checked;
   options.dove=doveToggle.checked;
+  options.draw=drawMode(drawField.value);drawHelp.textContent=drawDescriptions[options.draw];
   stage.dataset.mode=options.mode;
   if(state==='idle'&&oldMode!==options.mode) { resetStars(); setHint(idleHint()); }
   save('options',options);
@@ -1402,6 +1473,7 @@ function syncFields() {
   scaleField.value=options.scale;customField.value=options.custom;modeField.value=options.mode;
   durationField.value=String(options.time);labelField.value=options.label;
   softToggle.checked=options.soft;doveToggle.checked=options.dove;
+  drawField.value=options.draw;drawHelp.textContent=drawDescriptions[options.draw];
   customGroup.hidden=scaleField.value!=='custom'; validField();
 }
 let returnFocus;
@@ -1443,7 +1515,7 @@ panel.addEventListener('click',event=>{ if(event.target===panel) setPanel(false)
 fullscreenButton.addEventListener('click',toggleFullscreen);
 soundButton.addEventListener('click',toggleSound);
 byId('clear-history').addEventListener('click',()=>{ history=[];save('history',history);renderHistory(); });
-for(const field of [scaleField,modeField,durationField,softToggle,doveToggle]) field.addEventListener('change',updateSettings);
+for(const field of [scaleField,modeField,durationField,softToggle,doveToggle,drawField]) field.addEventListener('change',updateSettings);
 for(const field of [labelField,customField]) field.addEventListener('input',updateSettings);
 customField.addEventListener('change',()=>{ if(!validField())customField.reportValidity(); });
 let copyReset;
@@ -1464,7 +1536,7 @@ copyButton.addEventListener('click',async()=>{
   copyReset=setTimeout(()=>{copyButton.textContent='Скопировать ссылку для команды';},1800);
 });
 function autoAudio(event) {
-  if(muted||audio?.state==='running'||event.target.closest('#sound-button')) return;
+  if(!started||muted||audio?.state==='running'||event.target.closest('#sound-button')) return;
   if(event.type==='keydown'&&event.code==='KeyM') return;
   unlockAudio();
 }
@@ -1477,7 +1549,7 @@ document.addEventListener('pointerup',event=>{
 document.addEventListener('click',autoAudio,true);
 document.addEventListener('keydown',event=>{
   autoAudio(event);
-  if(help.open) return;
+  if(!started||help.open) return;
   if(event.ctrlKey||event.metaKey||event.altKey||event.repeat) return;
   if(menuOpen()) {
     if(event.code==='Escape') {event.preventDefault();setPanel(false);}
@@ -1505,6 +1577,12 @@ if((location.protocol==='http:'||location.protocol==='https:')&&'serviceWorker' 
 }
 stage.dataset.mode=options.mode;
 refreshSavedSets();syncFields();syncSound();renderHistory();resize();idle(performance.now());
+byId('start-button').addEventListener('click',()=>{
+  started=true;startDialog.close();stage.focus();
+  if(!muted) unlockAudio();
+});
+startDialog.addEventListener('cancel',event=>event.preventDefault());
+startDialog.showModal();
 requestAnimationFrame(frame);
 })();
 </script>
