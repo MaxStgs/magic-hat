@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'magic-hat-';
-const VERSION = 'v7';
+const VERSION = 'v15';
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
 const FONT_CACHE = `${CACHE_PREFIX}fonts-${VERSION}`;
 const RUBIK_STYLESHEET = 'https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap';

@@ -185,6 +185,94 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 #start-dialog::backdrop{background:#080b1877}
 #start-dialog h1{font-size:clamp(23px,6vw,32px);line-height:1.13;margin:0 0 22px;font-family:Georgia,serif}
 #start-dialog button{font-size:15px;min-height:48px}
+#rhythm-button{pointer-events:auto;display:inline-flex;width:auto;align-items:center;justify-content:center;gap:7px;border-radius:999px;min-height:44px;padding:0 12px;font-size:13px;font-weight:600;line-height:1.15;background:linear-gradient(155deg,#525974,#202a44);border:1px solid #dfe9ff4f;color:#f8d7a0;box-shadow:inset 0 1px 1px #fff3,0 6px 22px #05081871}
+#rhythm-dialog{--rim:#ced9f431;--cream:#ffe6bc;color:#faf0e7;background:radial-gradient(ellipse at 86% 0%,#51425970,transparent 58%),linear-gradient(145deg,#29354a,#161f34 66%,#20263b);border:1px solid #b6c4df66;border-radius:24px;width:min(460px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;box-shadow:inset 0 1px 1px #fff3,0 24px 80px #040812b3;overflow:auto;overscroll-behavior:contain}
+#rhythm-dialog::backdrop{background:#080c19a6}
+.rhythm-header,.rhythm-body{padding:18px 22px}
+.rhythm-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 12px;border-bottom:1px solid var(--rim)}
+#rhythm-title{font:600 clamp(21px,3vw,31px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:0}
+#rhythm-close{border-radius:50%;min-width:44px;min-height:44px;font:24px/1 system-ui}
+.rhythm-body{display:grid;gap:15px}
+.rhythm-heading{min-width:0;display:grid;gap:5px}
+.rhythm-source{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px}
+.rhythm-guide{display:none;margin:0;color:#dce1ed;font-size:12px;line-height:1.35}
+#rhythm-dialog:is([data-phase=ready],[data-phase=countdown],[data-phase=play]) .rhythm-guide{display:block}
+.rhythm-difficulties{display:none;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,2vw,20px);padding-block:10px 4px}
+#rhythm-dialog:is([data-phase=setup],[data-phase=ready]) .rhythm-difficulties{display:grid}
+.rhythm-recommendation{display:none;grid-column:1/-1;margin:2px 0 0;color:#e8c1d9;font-size:12px;line-height:1.35}
+#rhythm-dialog:is([data-phase=setup],[data-phase=ready]) .rhythm-recommendation{display:block}
+.rhythm-difficulties button{--accent:#8adfc5;--tint:#456f69;min-width:0;min-height:44px;
+  padding:4px 8px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:11px;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--tint) 75%,#dce4ff),#20283d 90%);
+  box-shadow:inset 0 1px 1px #ffffff25,0 2px 6px #10172b69;color:#fff4ec;
+  font:600 12px/1.12 Rubik,system-ui,sans-serif}
+.rhythm-difficulties button[data-difficulty="2"]{--accent:#f0c482;--tint:#785f49}
+.rhythm-difficulties button[data-difficulty="3"]{--accent:#ed98b6;--tint:#884c67}
+.rhythm-difficulties button[aria-pressed=true]:enabled{
+  border-color:var(--accent);box-shadow:inset 0 -2px var(--accent),0 0 9px color-mix(in srgb,var(--accent) 21%,transparent)}
+.rhythm-difficulties button:hover:enabled{filter:brightness(1.16)}
+#rhythm-dialog .rhythm-difficulties button:disabled{
+  opacity:1;background:#202638;border-color:#cdd5ec25;color:#a6adc1;box-shadow:none}
+@media(max-width:520px){.rhythm-difficulties button{padding-inline:4px;font-size:11px}}
+.rhythm-duration{display:none;grid-column:1/-1;align-items:center;gap:8px 12px;padding-top:6px;color:#dce1ed;font-size:12px}
+#rhythm-dialog:is([data-phase=setup],[data-phase=ready]) .rhythm-duration{display:flex;flex-wrap:wrap}
+.rhythm-duration-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:1;min-width:0}
+.rhythm-duration button{min-width:0;min-height:44px;padding:4px 3px;border:1px solid var(--rim);border-radius:8px;
+  background:#ffffff0b;color:#e8e4ed;font:600 12px Rubik,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.rhythm-duration button[aria-pressed=true]{border-color:#f1c58a;color:#ffdfaa;background:#99724538;box-shadow:inset 0 -1px #f1c58a}
+.rhythm-duration button:hover{background:#ffffff1a}
+#rhythm-compatibility{display:none;margin:0;color:#d0d5e6;font-size:12px;line-height:1.45}
+#rhythm-dialog[data-phase=setup] #rhythm-compatibility{display:block}
+.rhythm-caption,.rhythm-hud span{font-size:11px;letter-spacing:.08em;color:#c1cada}
+#rhythm-status{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+#rhythm-bands{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;--meter:#ffc585}
+#rhythm-bands>div{display:grid;gap:5px;font-size:11px;color:#c6cddd}
+#rhythm-bands>div:nth-child(2){--meter:#87f7de}#rhythm-bands>div:nth-child(3){--meter:#d4afff}#rhythm-bands>div:nth-child(4){--meter:#ff9ac6}
+#rhythm-bands i{height:36px;border-radius:5px;overflow:hidden;border:1px solid var(--rim);background:repeating-linear-gradient(to top,#ffffff09 0 3px,transparent 3px 5px),#151d30;position:relative}
+.rhythm-meter-fill{position:absolute;inset:0;transform:scaleY(0);transform-origin:bottom;background:repeating-linear-gradient(to top,var(--meter) 0 3px,transparent 3px 5px)}
+.rhythm-hud{display:none;grid-template-columns:repeat(3,1fr);gap:12px}
+.rhythm-hud>div{display:grid;gap:3px}.rhythm-hud strong{font:600 22px/1.1 system-ui;font-variant-numeric:tabular-nums;color:var(--cream)}
+#rhythm-board{position:relative;display:none;isolation:isolate;overflow:hidden;border:1px solid #b7c8f05c;border-radius:12px;min-height:120px;flex:1;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#b5c5e133 calc(25% - 1px) 25%),linear-gradient(180deg,#101726,#24354e);touch-action:none}
+#rhythm-canvas{display:block;width:100%;height:100%}
+#rhythm-countdown{display:none;position:absolute;inset:0;place-items:center;pointer-events:none;color:var(--cream);font:700 clamp(48px,10vw,112px)/1 Georgia,serif;text-shadow:0 3px 20px #000b}
+.rhythm-results{display:none;text-align:center;padding:18px 0}
+#rhythm-result{display:block;font:600 clamp(30px,7vw,68px)/1.2 Georgia,serif;color:var(--cream);margin:8px 0}
+#rhythm-summary,#rhythm-message{font-size:14px;line-height:1.45;color:#dce1ed;margin:0;white-space:pre-line}
+#rhythm-message:empty,.rhythm-actions:empty{display:none}
+.rhythm-actions{display:flex;flex-wrap:wrap;gap:8px}.rhythm-actions button{display:none;min-height:44px;border-radius:12px;padding:8px 18px;font-size:14px;font-weight:600;color:#261f25;background:linear-gradient(#ffebcd,#eec699);border:1px solid #f8d5ac}
+.rhythm-actions #rhythm-back{background:#ffffff09;color:#e3e7ed;border:1px solid var(--rim)}
+#rhythm-dialog[open]:is([data-phase=ready],[data-phase=countdown],[data-phase=play]){
+  display:flex;flex-direction:column;height:calc(100dvh - 24px);width:min(calc(57vw + 46px),calc(100vw - 24px))
+}
+#rhythm-dialog:is([data-phase=ready],[data-phase=countdown],[data-phase=play]) .rhythm-body{
+  display:flex;flex:1;min-height:0;flex-direction:column;padding-top:10px;gap:9px
+}
+#rhythm-dialog:is([data-phase=ready],[data-phase=countdown],[data-phase=play]) .rhythm-body>:not(#rhythm-board){flex:none}
+#rhythm-dialog:is([data-phase=ready],[data-phase=countdown],[data-phase=play]) #rhythm-board{display:block}
+#rhythm-dialog:is([data-phase=countdown],[data-phase=play]) .rhythm-hud,#rhythm-dialog[data-phase=countdown] #rhythm-countdown{display:grid}
+#rhythm-dialog:is([data-phase=countdown],[data-phase=play]) .rhythm-actions,#rhythm-dialog[data-phase=results] :is(.rhythm-source,#rhythm-bands){display:none}
+#rhythm-dialog:is([data-phase=setup],[data-phase=requesting]) #rhythm-connect,#rhythm-dialog[data-phase=ready] #rhythm-start,#rhythm-dialog[data-phase=results] :is(.rhythm-results,#rhythm-replay,#rhythm-back){display:block}
+#rhythm-dialog button:disabled{opacity:.55;cursor:default}
+@media(max-width:720px){#rhythm-dialog[open]:is([data-phase=ready],[data-phase=countdown],[data-phase=play]){width:calc(100vw - 16px)}.rhythm-body,.rhythm-header{padding:12px 14px}.rhythm-body{gap:10px}}
+@media(max-height:600px){.rhythm-header,.rhythm-body{padding:7px 12px}.rhythm-body{gap:6px}#rhythm-bands i{height:12px}.rhythm-hud>div{display:flex;align-items:baseline;gap:6px}#rhythm-board{min-height:95px}}
+
+#rhythm-button svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#rhythm-dialog #rhythm-start{min-height:44px;font-size:15px}
+#rhythm-dialog[data-phase=requesting] #rhythm-connect{display:none}
+#rhythm-dialog[data-phase=setup] #rhythm-bands,#rhythm-dialog[data-phase=requesting] #rhythm-bands{display:none}
+#rhythm-dialog:is([data-phase=ready],[data-phase=results]) .rhythm-actions{justify-content:center}
+#rhythm-dialog[data-phase=play] #rhythm-canvas{cursor:none}
+#rhythm-board:focus-visible{outline:2px solid #a3f2e5;outline-offset:3px}
+#rhythm-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+#rhythm-summary div{display:grid;gap:3px;padding:8px 4px;border:1px solid var(--rim);border-radius:8px}
+#rhythm-summary strong{font-size:20px;color:var(--cream)}
+@media(max-width:720px){.brand{gap:4px}#rhythm-button,#help-button{flex:none}#rhythm-bands>div{font-size:10px}}
+@media(max-width:520px){.brand-name{display:none}}
+@media(max-width:390px){
+  #rhythm-button{max-width:96px;padding-inline:8px;gap:5px;font-size:12px}
+  #rhythm-button svg{width:16px;height:16px}
+}
+
 </style>
 </head>
 <body>
@@ -252,7 +340,7 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   <h1 id="start-title">Нажми, чтобы начать</h1>
   <button id="start-button" class="share-button" type="button" autofocus>Начать</button>
 </dialog>
-<div class="brand"><button id="help-button" class="icon-button" type="button" aria-label="О Magic Hat" aria-haspopup="dialog" aria-controls="help-dialog" aria-expanded="false">?</button><div class="brand-name">MAGIC HAT</div></div>
+<div class="brand"><button id="help-button" class="icon-button" type="button" aria-label="О Magic Hat" aria-haspopup="dialog" aria-controls="help-dialog" aria-expanded="false">?</button><button type="button" class="icon-button" id="rhythm-button" aria-haspopup="dialog" aria-controls="rhythm-dialog" title="Музыкальный режим"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17V6l10-2v11M9 9l10-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="16" cy="16" rx="3" ry="2"/></svg><span>Попробуй музыку</span></button><div class="brand-name">MAGIC HAT</div></div>
 <dialog id="help-dialog" aria-labelledby="help-title">
   <form method="dialog">
     <div class="help-head"><h2 id="help-title">Что такое Magic Hat?</h2><button class="icon-button" type="submit" aria-label="Закрыть подсказку">×</button></div>
@@ -280,6 +368,48 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <div class="row"><label class="field"><span>Режим вызова</span><select id="mode"><option value="stars">Созвездие</option><option value="click">Касание шляпы</option></select></label><label class="field"><span>Время показа</span><select id="duration"><option value="3">3 секунды</option><option value="5" selected>5 секунд</option><option value="8">8 секунд</option><option value="12">12 секунд</option></select></label></div><label class="field"><span>Подпись на карточке</span><input id="label" maxlength="30" placeholder="ОЦЕНКА КОМАНДЫ" autocomplete="off"><small>Оставьте пустым для подписи по умолчанию.</small></label><label class="music-setting"><span>Мягкие линии созвездия</span><input id="soft-toggle" type="checkbox" role="switch"></label>
 <label class="music-setting"><span>Карточка улетает голубем</span><input id="dove-toggle" type="checkbox" role="switch"></label>
 <label class="music-setting"><span>Фоновая музыка</span><input id="music-toggle" type="checkbox" role="switch"></label><button id="copy-link" class="share-button" type="button">✧ &nbsp; Скопировать ссылку для команды</button><div class="divider"></div><div class="history-head"><span class="section-label">История оценок</span><button id="clear-history" class="text-button" type="button">Очистить</button></div><ol id="history-list"></ol><p class="shortcut"><kbd>Пробел</kbd> вызвать зайца &nbsp; <kbd>S</kbd> настройки<br><kbd>M</kbd> звук &nbsp; <kbd>F</kbd> полный экран &nbsp; <kbd>Esc</kbd> закрыть</p></section></div>
+<dialog id="rhythm-dialog" data-phase="setup" aria-labelledby="rhythm-title">
+  <header class="rhythm-header">
+    <div class="rhythm-heading">
+      <h2 id="rhythm-title">Музыкальный режим</h2>
+      <div class="rhythm-source"><span class="rhythm-caption">Источник звука</span><strong id="rhythm-status" role="status">Не подключён</strong></div>
+      <p class="rhythm-guide">Проведите палочкой через персонажей. Клавиши <kbd>1</kbd>–<kbd>4</kbd> выбирают дорожку. Раунд — <span id="rhythm-duration-hint">30</span> секунд.</p>
+
+    </div>
+    <button type="button" id="rhythm-close" class="icon-button" aria-label="Закрыть музыкальный режим">×</button>
+      <div id="rhythm-difficulties" class="rhythm-difficulties" role="group" aria-label="Сложность">
+        <button type="button" data-difficulty="1" aria-pressed="false">Лёгкая сложность</button>
+        <button type="button" data-difficulty="2" aria-pressed="true">Средняя сложность</button>
+        <button type="button" data-difficulty="3" aria-pressed="false">Высокая сложность</button>
+      </div>
+      <p class="rhythm-recommendation"><strong>Сложный режим</strong> — самый интересный и точнее всего следует ритму музыки.</p>
+      <div class="rhythm-duration">
+        <span id="rhythm-duration-label">Длина раунда</span>
+        <div id="rhythm-duration-options" class="rhythm-duration-options" role="group" aria-labelledby="rhythm-duration-label">
+          <button type="button" data-duration="30" aria-pressed="true">30 с</button>
+          <button type="button" data-duration="60" aria-pressed="false">60 с</button>
+          <button type="button" data-duration="90" aria-pressed="false">90 с</button>
+          <button type="button" data-duration="120" aria-pressed="false">120 с</button>
+        </div>
+      </div>
+  </header>
+  <div class="rhythm-body">
+    <div id="rhythm-bands" aria-label="Уровни четырёх частотных диапазонов">
+      <div><i><b class="rhythm-meter-fill"></b></i><span title="Гном">Бас</span></div>
+      <div><i><b class="rhythm-meter-fill"></b></i><span title="Заяц">Низкая середина</span></div>
+      <div><i><b class="rhythm-meter-fill"></b></i><span title="Ангел">Высокая середина</span></div>
+      <div><i><b class="rhythm-meter-fill"></b></i><span title="Звезда">Высокие</span></div>
+    </div>
+    <div class="rhythm-hud"><div><span>Время</span><strong id="rhythm-clock">0:00</strong></div><div><span>Очки</span><strong id="rhythm-score">0</strong></div><div><span>Комбо</span><strong id="rhythm-combo">0</strong></div></div>
+    <div id="rhythm-board" tabindex="-1"><canvas id="rhythm-canvas" tabindex="-1" aria-label="Игровое поле с четырьмя дорожками"></canvas><div id="rhythm-countdown" aria-live="polite"></div></div>
+    <section class="rhythm-results" aria-label="Результат раунда"><span class="rhythm-caption">Очки</span><strong id="rhythm-result" tabindex="-1">0</strong><div id="rhythm-summary"></div></section>
+    <p id="rhythm-message" role="status"></p>
+    <p id="rhythm-compatibility">Для звука из другой вкладки используйте настольный Google Chrome или Microsoft Edge. Остальные настольные браузеры на Chromium могут работать, если в окне выбора есть передача звука вкладки.</p>
+    <div class="rhythm-actions">
+      <button type="button" id="rhythm-connect">Подключить звук</button>
+      <button type="button" id="rhythm-start">Начать игру</button><button type="button" id="rhythm-replay">Сыграть ещё</button><button type="button" id="rhythm-back">Вернуться к шляпе</button></div>
+  </div>
+</dialog>
 <script>
 (() => {
 'use strict';
@@ -343,7 +473,7 @@ let lastResult = history[0];
 let drawStates=read('draw-states',[]);
 if(!Array.isArray(drawStates)) drawStates=[];
 const startDialog=byId('start-dialog');
-let started=false;
+let started=false, rhythmMode=false;
 let audio, audioBus, masterBus, musicBus, noiseBuffer;
 let musicEnabled = read('music', true);
 let musicTimer = 0, musicBeat = 0, nextBeat = 0;
@@ -411,7 +541,7 @@ function scheduleMusic() {
 function syncAudio() {
   syncSound();
   if(!audio) return;
-  const now=audio.currentTime, playing=!muted&&musicEnabled&&!document.hidden&&audio.state==='running';
+  const now=audio.currentTime, playing=!rhythmMode&&!muted&&musicEnabled&&!document.hidden&&audio.state==='running';
   masterBus.gain.setTargetAtTime(muted||document.hidden?0:1,now,.035);
   if(playing===Boolean(musicTimer)) return;
   musicBus.gain.cancelScheduledValues(now);
@@ -810,7 +940,7 @@ function setState(next, now, duration=0) {
   rabbit.classList.toggle('bye',next==='hiding');
 }
 function charge(now) {
-  if(!started||state!=='idle') return;
+  if(!started||rhythmMode||state!=='idle') return;
   deadline=0;setHover(false);
   const settling=options.soft&&progress>1&&!reduced.matches;
   setState('charging',now,settling?1040:700);
@@ -1536,7 +1666,7 @@ copyButton.addEventListener('click',async()=>{
   copyReset=setTimeout(()=>{copyButton.textContent='Скопировать ссылку для команды';},1800);
 });
 function autoAudio(event) {
-  if(!started||muted||audio?.state==='running'||event.target.closest('#sound-button')) return;
+  if(!started||rhythmMode||muted||audio?.state==='running'||event.target.closest('#sound-button')) return;
   if(event.type==='keydown'&&event.code==='KeyM') return;
   unlockAudio();
 }
@@ -1549,7 +1679,7 @@ document.addEventListener('pointerup',event=>{
 document.addEventListener('click',autoAudio,true);
 document.addEventListener('keydown',event=>{
   autoAudio(event);
-  if(!started||help.open) return;
+  if(!started||help.open||rhythmMode) return;
   if(event.ctrlKey||event.metaKey||event.altKey||event.repeat) return;
   if(menuOpen()) {
     if(event.code==='Escape') {event.preventDefault();setPanel(false);}
@@ -1572,6 +1702,706 @@ document.addEventListener('keydown',event=>{
   if(event.code==='KeyF') { event.preventDefault();toggleFullscreen(); }
   if(event.code==='Escape'&&document.fullscreenElement) document.exitFullscreen().catch(()=>{});
 });
+const BAND_EDGES_HZ = [35, 160, 650, 2500, 10000];
+const ENDED_MESSAGE = "Браузер завершил передачу звука. Попробуй заново выбрать вкладку.";
+
+class CaptureError extends Error {}
+
+function describeError(error) {
+  if (error instanceof CaptureError) return error;
+  switch (error?.name) {
+    case "NotAllowedError":
+    case "PermissionDeniedError":
+      return new Error("Доступ к звуку отменён или запрещён. Выбери вкладку с музыкой и включи передачу звука.");
+    case "InvalidStateError":
+      return new Error("Нажми кнопку подключения ещё раз, пока эта вкладка активна.");
+    case "NotReadableError":
+    case "AbortError":
+    case "NotFoundError":
+      return new Error("Браузер не смог открыть источник звука. Проверь, что вкладка с музыкой открыта, и попробуй снова.");
+    default:
+      return new Error("Не удалось подключить звук вкладки. Попробуй снова в Chrome или Edge.");
+  }
+}
+
+function smooth(previous, target) {
+  return previous + (target - previous) * (target > previous ? 0.55 : 0.18);
+}
+
+function createRhythmCapture({ onEnded } = {}) {
+  let session;
+
+  function release(attempt) {
+    if (session === attempt) session = undefined;
+    attempt.audioTrack?.removeEventListener("ended", attempt.handleEnded);
+    attempt.tracks?.forEach(track => track.stop());
+    attempt.tracks = undefined;
+    attempt.source?.disconnect();
+    if (attempt.context && attempt.context.state !== "closed") {
+      void attempt.context.close().catch(() => {});
+    }
+  }
+
+  function assertCurrent(attempt) {
+    if (session !== attempt) {
+      throw new DOMException("Подключение звука остановлено.", "AbortError");
+    }
+  }
+
+  async function start(attempt) {
+    try {
+      const mediaDevices = globalThis.navigator?.mediaDevices;
+      const AudioContext = globalThis.AudioContext;
+      if (!mediaDevices?.getDisplayMedia || !AudioContext) {
+        throw new CaptureError("Звук вкладки доступен в настольном Chrome или Edge на HTTPS или localhost.");
+      }
+
+      const options = {
+        video: { displaySurface: "browser" },
+        audio: { suppressLocalAudioPlayback: false },
+        selfBrowserSurface: "exclude",
+        systemAudio: "exclude",
+        windowAudio: "exclude",
+        surfaceSwitching: "exclude",
+        monitorTypeSurfaces: "exclude",
+      };
+      if (typeof globalThis.CaptureController?.prototype?.setFocusBehavior === "function") {
+        options.controller = new globalThis.CaptureController();
+        options.controller.setFocusBehavior("no-focus-change");
+      }
+
+      const context = new AudioContext();
+      attempt.context = context;
+      const resume = context.state === "running" ? Promise.resolve() : context.resume();
+      void resume.catch(() => {});
+      const stream = await mediaDevices.getDisplayMedia(options);
+      attempt.tracks = stream.getTracks();
+      assertCurrent(attempt);
+
+      const videoTracks = stream.getVideoTracks();
+      if (videoTracks[0]?.getSettings().displaySurface !== "browser") {
+        throw new CaptureError("Выбери вкладку браузера с музыкой в окне выбора источника.");
+      }
+
+      const audioTrack = stream.getAudioTracks().find(track => track.readyState === "live");
+      if (!audioTrack) {
+        throw new CaptureError("Звук не передаётся. Установи галочку «Поделиться аудио вкладки» и попробуй снова.");
+      }
+
+      for (const track of attempt.tracks) {
+        if (track !== audioTrack) track.stop();
+      }
+      attempt.tracks = [audioTrack];
+
+      attempt.audioTrack = audioTrack;
+      attempt.handleEnded = () => {
+        if (session !== attempt) return;
+        attempt.ended = true;
+        release(attempt);
+        if (attempt.ready) onEnded?.();
+      };
+      audioTrack.addEventListener("ended", attempt.handleEnded, { once: true });
+      if (audioTrack.readyState !== "live") {
+        throw new CaptureError(ENDED_MESSAGE);
+      }
+
+      const analyser = context.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = 0;
+      analyser.minDecibels = -85;
+      analyser.maxDecibels = -28;
+      attempt.source = context.createMediaStreamSource(new MediaStream([audioTrack]));
+      attempt.source.connect(analyser);
+
+      const binWidth = context.sampleRate / analyser.fftSize;
+      attempt.edges = BAND_EDGES_HZ.map(hz => Math.min(
+        analyser.frequencyBinCount, Math.ceil(hz / binWidth),
+      ));
+      attempt.spectrum = new Uint8Array(analyser.frequencyBinCount);
+      attempt.previousSpectrum = new Uint8Array(analyser.frequencyBinCount);
+      attempt.spectrumReady = false;
+      attempt.wave = new Float32Array(analyser.fftSize);
+      attempt.bands = new Float32Array(BAND_EDGES_HZ.length - 1);
+      attempt.level = 0;
+      attempt.analyser = analyser;
+
+      await resume;
+      assertCurrent(attempt);
+      if (audioTrack.readyState !== "live") {
+        throw new CaptureError(ENDED_MESSAGE);
+      }
+      attempt.ready = true;
+    } catch (error) {
+      const cancelled = session !== attempt;
+      release(attempt);
+      if (attempt.ended) throw new Error(ENDED_MESSAGE);
+      if (cancelled) throw new DOMException("Подключение звука остановлено.", "AbortError");
+      throw describeError(error);
+    }
+  }
+
+  return {
+    connect() {
+      if (session) return session.promise;
+      const attempt = {};
+      session = attempt;
+      attempt.promise = start(attempt);
+      return attempt.promise;
+    },
+
+    read(bands, spectralRise) {
+      spectralRise.fill(0);
+      const attempt = session;
+      if (!attempt?.ready || attempt.audioTrack.readyState !== "live") {
+        bands.fill(0);
+        return 0;
+      }
+
+      let level = 0;
+      const { analyser, spectrum, previousSpectrum, wave, edges } = attempt;
+      const hasAudio = !attempt.audioTrack.muted && attempt.context.state === "running";
+      if (hasAudio) {
+        analyser.getFloatTimeDomainData(wave);
+        let sumSquares = 0;
+        for (const sample of wave) sumSquares += sample * sample;
+        const rms = Math.sqrt(sumSquares / wave.length);
+        level = Math.min(1, Math.sqrt(Math.max(0, rms - 0.003) * 5));
+        analyser.getByteFrequencyData(spectrum);
+      }
+
+      for (let band = 0; band < attempt.bands.length; band += 1) {
+        let peak = 0;
+        let sum = 0;
+        let rise = 0;
+        if (hasAudio) {
+          for (let bin = edges[band]; bin < edges[band + 1]; bin += 1) {
+            const magnitude = spectrum[bin];
+            peak = Math.max(peak, magnitude);
+            sum += magnitude;
+            if (attempt.spectrumReady) rise += Math.max(0, magnitude - previousSpectrum[bin] - 4);
+            previousSpectrum[bin] = magnitude;
+          }
+        }
+        const count = Math.max(1, edges[band + 1] - edges[band]);
+        spectralRise[band] = rise / (255 * count);
+        const target = (0.8 * peak + 0.2 * sum / count) / 255;
+        attempt.bands[band] = smooth(attempt.bands[band], target);
+        bands[band] = attempt.bands[band];
+      }
+      attempt.spectrumReady = hasAudio;
+      attempt.level = smooth(attempt.level, level);
+      return attempt.level;
+    },
+
+    stop() {
+      if (session) release(session);
+    },
+
+    get active() {
+      return Boolean(session?.ready && session.audioTrack.readyState === "live");
+    },
+  };
+}
+
+const rhythmDialog=byId('rhythm-dialog'), rhythmButton=byId('rhythm-button');
+const rhythmCanvas=byId('rhythm-canvas'), rhythmBoard=byId('rhythm-board');
+const rhythmCtx=rhythmCanvas.getContext('2d'), rhythmBands=new Float32Array(4);
+const rhythmRise=new Float32Array(4);
+const rhythmMeters=[...byId('rhythm-bands').querySelectorAll('.rhythm-meter-fill')];
+const rhythmStatus=byId('rhythm-status'), rhythmMessage=byId('rhythm-message');
+const rhythmStart=byId('rhythm-start'), rhythmClock=byId('rhythm-clock');
+const rhythmScore=byId('rhythm-score'), rhythmCombo=byId('rhythm-combo'), rhythmCount=byId('rhythm-countdown');
+const rhythmSummary=byId('rhythm-summary');
+const rhythmColors=['#ffc585','#87f7de','#d4afff','#ff9ac6'];
+const rhythmGlow=rhythmColors.map(color=>sprite(color,false));
+const rhythmTrailX=new Float32Array(16),rhythmTrailY=new Float32Array(16),rhythmTrailTime=new Float64Array(16);
+let rhythmTrailHead=0,rhythmTrailCount=0;
+function spiritPath(ink,path,fill,stroke) {
+  const shape=new Path2D(path);
+  ink.fillStyle=fill;ink.fill(shape);
+  ink.strokeStyle=stroke;ink.stroke(shape);
+}
+function spiritOval(ink,x,y,rx,ry,fill) {
+  ink.beginPath();ink.ellipse(x,y,rx,ry,0,0,tau);
+  ink.fillStyle=fill;ink.fill();
+}
+const rhythmSpirits=rhythmColors.map((color,i)=> {
+  const tile=sprite(color,false), ink=tile.getContext('2d');
+  ink.lineWidth=1.6;ink.lineJoin='round';
+  if(i===0) {
+    spiritPath(ink,'M23 45 Q24 76 48 78 Q71 73 73 45Z','#e7c89d','#704532');
+    spiritPath(ink,'M20 46 Q28 32 43 23 Q54 15 64 18 Q59 24 61 29 L75 46 Q54 55 20 46Z','#dc785e','#ffdb9a');
+    spiritOval(ink,48,57,20,11,'#ebaa83');
+    spiritPath(ink,'M26 61 Q23 65 29 70 Q37 75 48 78 Q64 74 71 65 Q60 57 48 63 Q38 58 26 61Z','#fff2dd','#cbb8a4');
+    spiritOval(ink,48,60,6,4,'#e68d74');
+  } else if(i===1) {
+    spiritPath(ink,'M35 44 Q18 18 29 16 Q41 13 44 43 Q57 12 67 18 Q76 24 61 46 Q77 55 67 67 Q48 80 28 66 Q20 56 35 44Z','#edfffc','#8ceade');
+    spiritOval(ink,35,30,3.8,10,'#f1aac4');spiritOval(ink,61,31,3.8,10,'#f1aac4');
+    spiritOval(ink,48,62,3.1,2.4,'#db7f9b');
+  } else if(i===2) {
+    spiritPath(ink,'M42 54 Q24 30 15 43 Q13 62 38 66 M54 54 Q72 30 81 43 Q83 62 58 66Z','#f4e8ff','#bfa9f3');
+    spiritPath(ink,'M36 58 Q32 66 29 72 Q48 79 67 72 Q64 65 60 58Z','#e2c4fa','#ad8cdc');
+    spiritOval(ink,48,48,14,14,'#ffd9b7');
+    ink.beginPath();ink.ellipse(48,27,13,4,0,0,tau);ink.strokeStyle='#ffda89';ink.lineWidth=2.8;ink.stroke();
+  } else {
+    spiritPath(ink,'M48 18 L57 38 L79 41 L63 56 L67 77 L48 66 L29 77 L33 56 L17 41 L39 38Z','#fff0ad','#ff9fd0');
+    spiritOval(ink,38,58,4,2.4,'#eea1ac');spiritOval(ink,58,58,4,2.4,'#eea1ac');
+  }
+  const eyeY=[55,56,48,51][i];
+  spiritOval(ink,42,eyeY,1.9,2.4,'#302840');spiritOval(ink,54,eyeY,1.9,2.4,'#302840');
+  if(i>=2) {
+    ink.beginPath();ink.moveTo(45,eyeY+6);ink.quadraticCurveTo(48,eyeY+9,51,eyeY+6);
+    ink.strokeStyle='#744b66';ink.lineWidth=1.2;ink.stroke();
+  }
+  return tile;
+});
+const rhythmCapture=createRhythmCapture({onEnded:()=>{
+  if(!rhythmDialog.open) return;
+  if(rhythmPhase==='play'||rhythmPhase==='countdown') finishRhythm('Вкладка перестала передавать звук.');
+  else if(rhythmPhase==='ready') setRhythmPhase('setup','Вкладка перестала передавать звук. Подключите её снова.');
+}});
+const countdownLength=5_000;
+const rhythmDurationButtons=[...byId('rhythm-duration-options').querySelectorAll('button')];
+const rhythmDurationHint=byId('rhythm-duration-hint');
+const savedRhythmDuration=Number(read('rhythm-duration',30));
+let rhythmDuration=rhythmDurationButtons.some(button=>Number(button.dataset.duration)===savedRhythmDuration)?savedRhythmDuration:30;
+let rhythmRoundLength=rhythmDuration*1000;
+function syncRhythmDuration(phase) {
+  const locked=phase==='countdown'||phase==='play';
+  rhythmDurationHint.textContent=String(rhythmDuration);
+  for(const button of rhythmDurationButtons) {
+    button.disabled=locked;
+    button.setAttribute('aria-pressed',String(Number(button.dataset.duration)===rhythmDuration));
+  }
+}
+function formatRhythmClock(seconds) {
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+function rhythmCompatibility(env=globalThis) {
+  if(!env.isSecureContext) return 'Откройте страницу по HTTPS или на localhost для подключения звука.';
+  const browser=env.navigator?.userAgent||'';
+  if(env.navigator?.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile/i.test(browser)) {
+    return 'Захват звука вкладки недоступен на мобильном браузере. Откройте игру на компьютере.';
+  }
+  if(/Firefox\//i.test(browser)||(/Safari\//i.test(browser)&&!/(?:Chrome|Chromium|Edg|OPR)\//i.test(browser))) {
+    return 'Этот браузер не передаёт звук другой вкладки. Откройте игру в Chrome или Edge.';
+  }
+  if(typeof env.navigator?.mediaDevices?.getDisplayMedia!=='function'||typeof env.AudioContext!=='function') {
+    return 'В этом браузере недоступен захват звука вкладки.';
+  }
+  return '';
+}
+const rhythmDifficultyButtons=[...byId('rhythm-difficulties').querySelectorAll('button')];
+const rhythmDifficulties={
+  1:{dropSpeed:.84,spawnRate:.82,limit:4},
+  2:{dropSpeed:1.15,spawnRate:1.15,limit:4},
+  3:{dropSpeed:1.30,spawnRate:1,limit:22}
+};
+const savedRhythmDifficulty=Number(read('rhythm-difficulty',2));
+let rhythmDifficulty=Object.hasOwn(rhythmDifficulties,savedRhythmDifficulty)?savedRhythmDifficulty:2;
+function syncRhythmDifficulty(phase) {
+  const locked=phase==='countdown'||phase==='play';
+  for(const button of rhythmDifficultyButtons) {
+    button.disabled=locked;
+    button.setAttribute('aria-pressed',String(Number(button.dataset.difficulty)===rhythmDifficulty));
+  }
+}
+for(const button of rhythmDifficultyButtons) {
+  button.addEventListener('click',()=>{
+    rhythmDifficulty=Number(button.dataset.difficulty);
+    save('rhythm-difficulty',rhythmDifficulty);
+    syncRhythmDifficulty(rhythmPhase);
+  });
+}
+let rhythmDominant=-1,rhythmChallenger=-1,rhythmChallengerAt=0;
+const rhythmTargets=[], rhythmBursts=[];
+let rhythmPhase='setup', rhythmRequest=0, rhythmFrameId=0, rhythmBounds;
+for(const button of rhythmDurationButtons) {
+  button.addEventListener('click',()=>{
+    rhythmDuration=Number(button.dataset.duration);
+    save('rhythm-duration',rhythmDuration);
+    syncRhythmDuration(rhythmPhase);
+  });
+}
+let rhythmWidth=0,rhythmHeight=0,rhythmRadius=22, rhythmPointerX=0,rhythmPointerY=0;
+let rhythmPointer=false,rhythmTouch=null,rhythmSignal=false, rhythmKeyboardLane=-1;
+let rhythmCountdownEnd=0,rhythmEnd=0,rhythmLastSpawn=0;
+let rhythmAnalysisAt=0,rhythmAccentAt=-Infinity,rhythmAccentRate=0;
+let rhythmFluxMean=0,rhythmFluxDeviation=0,rhythmAccentArmed=true;
+let rhythmTotal=0,rhythmHits=0,rhythmPoints=0,rhythmStreak=0,rhythmBest=0,rhythmLastLane=-1;
+let rhythmLastLabel='', rhythmLastCount='';
+function setRhythmPhase(phase,message='') {
+  rhythmPhase=phase;rhythmDialog.dataset.phase=phase;
+  rhythmMessage.textContent=message;
+  rhythmStatus.textContent=phase==='requesting'?'Ожидаем разрешение браузера':
+    phase==='ready'||phase==='countdown'||phase==='play'?(rhythmSignal?'Музыка поступает':'Вкладка подключена'):
+    phase==='results'?'Раунд завершён':'Источник не подключён';
+  rhythmLastLabel=rhythmStatus.textContent;
+  rhythmLastCount='';
+  rhythmStart.disabled=phase!=='ready';syncRhythmDifficulty(phase);syncRhythmDuration(phase);
+  if(phase==='ready') rhythmStart.focus();
+  if(phase==='results') byId('rhythm-result').focus();
+}
+function measureRhythm() {
+  const bounds=rhythmCanvas.getBoundingClientRect();
+  if(!bounds.width||!bounds.height) return;
+  rhythmBounds=bounds;rhythmWidth=bounds.width;rhythmHeight=bounds.height;
+  rhythmRadius=clamp(rhythmWidth*.047,19,33);
+  const dpr=Math.min(devicePixelRatio||1,2);
+  rhythmCanvas.width=Math.round(rhythmWidth*dpr);rhythmCanvas.height=Math.round(rhythmHeight*dpr);
+  rhythmCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+new ResizeObserver(measureRhythm).observe(rhythmBoard);
+rhythmDialog.addEventListener('scroll',measureRhythm,{passive:true});
+function showRhythm() {
+  if(!started||menuOpen()||help.open||rhythmDialog.open) return;
+  rhythmMode=true;
+  visible=false;touchId=null;trailCount=0;setHover(false);
+  idle(performance.now());
+  rhythmDialog.showModal();syncAudio();
+  const issue=rhythmCompatibility();
+  setRhythmPhase('setup',issue||'Выберите вкладку с музыкой и включите передачу её звука.');
+  byId('rhythm-connect').disabled=Boolean(issue);
+  if(!issue) byId('rhythm-connect').focus();
+}
+async function connectRhythm() {
+  if(rhythmPhase==='requesting'||!rhythmDialog.open) return;
+  const issue=rhythmCompatibility();
+  if(issue) {
+    setRhythmPhase('setup',issue);
+    byId('rhythm-connect').disabled=true;
+    return;
+  }
+  const request=++rhythmRequest;
+  rhythmSignal=false;rhythmBands.fill(0);
+  rhythmDominant=rhythmChallenger=-1;rhythmChallengerAt=0;
+  rhythmAnalysisAt=0;rhythmAccentAt=-Infinity;rhythmAccentRate=0;
+  rhythmFluxMean=rhythmFluxDeviation=0;rhythmAccentArmed=true;
+  setRhythmPhase('requesting','В окне браузера выберите вкладку, в которой играет музыка.');
+  try {
+    await rhythmCapture.connect();
+    if(request!==rhythmRequest||!rhythmDialog.open) return;
+    if(!rhythmCapture.active) throw new Error('Вкладка больше не передаёт звук. Подключите её снова.');
+    setRhythmPhase('ready');
+    measureRhythm();rhythmFrameId=requestAnimationFrame(rhythmFrame);
+  } catch(error) {
+    if(request!==rhythmRequest||!rhythmDialog.open) return;
+    setRhythmPhase('setup',error.message||'Не удалось подключить звук вкладки.');
+    byId('rhythm-connect').focus();
+  }
+}
+function clearRhythmCapture() {
+  ++rhythmRequest;rhythmCapture.stop();cancelAnimationFrame(rhythmFrameId);rhythmFrameId=0;
+  rhythmBands.fill(0);rhythmMeters.forEach(meter=>{meter.style.transform='scaleY(0)'});
+}
+function rhythmScores() {
+  rhythmScore.textContent=String(rhythmPoints);rhythmCombo.textContent=String(rhythmStreak);
+}
+function startRhythm() {
+  if(rhythmPhase!=='ready'||!rhythmCapture.active) return;
+  rhythmTargets.length=rhythmBursts.length=0;
+  rhythmTotal=rhythmHits=rhythmPoints=rhythmStreak=rhythmBest=0;
+  rhythmLastLane=-1;rhythmKeyboardLane=-1;
+  rhythmPointer=false;rhythmTouch=null;rhythmTrailCount=0;
+  rhythmCountdownEnd=performance.now()+countdownLength;
+  rhythmRoundLength=rhythmDuration*1000;
+  rhythmClock.textContent=formatRhythmClock(rhythmDuration);rhythmScores();
+  rhythmCount.textContent='5';
+  setRhythmPhase('countdown');
+  measureRhythm();
+  rhythmBoard.focus();
+}
+function finishRhythm(message='') {
+  clearRhythmCapture();
+  const accuracy=rhythmTotal?Math.round(rhythmHits/rhythmTotal*100):0;
+  const lines=[
+    ['Поймано',rhythmHits+' / '+rhythmTotal],
+    ['Точность',accuracy+'%'],
+    ['Лучшее комбо',rhythmBest],
+  ];
+  byId('rhythm-result').textContent=String(rhythmPoints);
+  rhythmSummary.replaceChildren(...lines.map(([label,value])=>{
+    const row=document.createElement('div'), title=document.createElement('span'), number=document.createElement('strong');
+    title.textContent=label;number.textContent=value;row.append(title,number);
+    return row;
+  }));
+  setRhythmPhase('results',message);
+}
+function closeRhythm() {
+  clearRhythmCapture();
+  rhythmTargets.length=rhythmBursts.length=0;rhythmPointer=false;rhythmTouch=null;
+  rhythmMode=false;syncAudio();
+}
+function rhythmLaneX(lane) {return (lane+.5)*rhythmWidth/4;}
+function rhythmTargetX(target) {return rhythmLaneX(target.lane)+target.offset*rhythmWidth/4;}
+function rhythmTargetY(target,now) {
+  return mix(0,rhythmHeight+rhythmRadius,(now-target.at)/target.fall);
+}
+function detectRhythmAccent(now,level) {
+  const dt=clamp(rhythmAnalysisAt?now-rhythmAnalysisAt:16.7,1,100);
+  rhythmAnalysisAt=now;
+  rhythmAccentRate*=Math.exp(-dt/1900);
+  // Positive bin changes separate attacks from a track's overall volume.
+  // Bass accents carry more weight. A bright cymbal can still trigger a lane.
+  const hard=rhythmPhase==='play'&&rhythmDifficulty===3;
+  const flux=Math.max(rhythmRise[0]*(hard?.78:1),rhythmRise[1]*.83,rhythmRise[2]*.94,rhythmRise[3]*(hard?1.26:1))
+    + Math.min(.09,rhythmRise[0]+rhythmRise[1]+rhythmRise[2]+rhythmRise[3])*.20;
+  const threshold=Math.max(.012,rhythmFluxMean+Math.max(.008,rhythmFluxDeviation*1.65));
+  const baselineWeight=1-Math.exp(-dt/900);
+  rhythmFluxDeviation=mix(rhythmFluxDeviation,Math.abs(flux-rhythmFluxMean),baselineWeight);
+  rhythmFluxMean=mix(rhythmFluxMean,flux,baselineWeight);
+  if(flux<threshold*.70) rhythmAccentArmed=true;
+  if(level<.024||!rhythmAccentArmed||flux<threshold||now-rhythmAccentAt<(hard?145:195)) return false;
+  rhythmAccentArmed=false;
+  rhythmAccentAt=now;
+  rhythmAccentRate+=1000/1900;
+  return true;
+}
+function detectDominantRhythmBand(now,level) {
+  if(level<.024) {
+    rhythmDominant=rhythmChallenger=-1;
+    return -1;
+  }
+  let strongest=0;
+  for(let i=1;i<4;i++) if(rhythmBands[i]>rhythmBands[strongest]) strongest=i;
+  if(rhythmDominant<0) {rhythmDominant=strongest;return -1;}
+  if(strongest===rhythmDominant||rhythmBands[strongest]-rhythmBands[rhythmDominant]<.075) {
+    rhythmChallenger=-1;return -1;
+  }
+  if(strongest!==rhythmChallenger) {
+    rhythmChallenger=strongest;rhythmChallengerAt=now;return -1;
+  }
+  if(now-rhythmChallengerAt<55) return -1;
+  rhythmDominant=strongest;rhythmChallenger=-1;
+  return strongest;
+}
+function highestRhythmAccent() {
+  const peak=Math.max(...rhythmRise);
+  for(let lane=3;lane>0;lane--) {
+    if(rhythmRise[lane]>=Math.max(.006,peak*.38)) return lane;
+  }
+  return 0;
+}
+function spawnRhythm(now,activity,onAccent,preferredLane=-1) {
+  const difficulty=rhythmDifficulties[rhythmDifficulty];
+  const occupied=new Set(rhythmTargets.map(target=>target.lane));
+  let lane=preferredLane,best=-Infinity;
+  if(lane<0) {
+    for(let i=0;i<4;i++) {
+      if(occupied.has(i)) continue;
+      const merit=onAccent
+        ? rhythmRise[i]*2.8+rhythmBands[i]*.16+Math.random()*.1-(i===rhythmLastLane?.12:0)
+        : rhythmBands[i]*.32+Math.random()*.22-(i===rhythmLastLane?.38:0);
+      if(merit>best) {best=merit;lane=i;}
+    }
+  }
+  if(lane<0) return;
+  const fall=mix(4300,2350,activity)/difficulty.dropSpeed;
+  if(now+fall>rhythmEnd-120) return;
+  const offset=rhythmDifficulty===3&&occupied.has(lane)?(rhythmTotal%2?.18:-.18):0;
+  rhythmTargets.push({lane,at:now,fall,offset});
+  rhythmLastLane=lane;rhythmTotal++;rhythmLastSpawn=now;
+}
+function hitRhythm(index,now) {
+  const target=rhythmTargets[index], x=rhythmTargetX(target),y=rhythmTargetY(target,now);
+  rhythmTargets.splice(index,1);
+  rhythmHits++;rhythmStreak++;rhythmBest=Math.max(rhythmBest,rhythmStreak);
+  const award=100+25*Math.min(4,Math.floor((rhythmStreak-1)/5));
+  rhythmPoints+=award;rhythmScores();
+  rhythmBursts.push({x,y,at:now,lane:target.lane,award});
+  if(!muted&&audio?.state==='running') {
+    const pitch=[392,494,587,698][target.lane];
+    noise(.115,1120,340,.12);
+    tone(pitch,pitch*1.005,.15,.043,'sine');
+  }
+}
+function hitRhythmSegment(ax,ay,bx,by,now,previous=now) {
+  if(rhythmPhase!=='play') return;
+  for(let i=rhythmTargets.length-1;i>=0;i--) {
+    const t=rhythmTargets[i],x=rhythmTargetX(t),y=rhythmTargetY(t,now);
+    if(y<0||y>rhythmHeight) continue;
+    const dx=bx-ax,dy=by-ay-(y-rhythmTargetY(t,previous));
+    const distanceSquared=dx*dx+dy*dy;
+    const relX=ax-x, relY=ay-rhythmTargetY(t,previous);
+    const along=distanceSquared?clamp(-(relX*dx+relY*dy)/distanceSquared,0,1):0;
+    if((relX+dx*along)**2+(relY+dy*along)**2<=rhythmRadius**2) hitRhythm(i,now);
+  }
+}
+function rememberRhythmPointer(event) {
+  if(!rhythmBounds||rhythmPhase!=='play') return;
+  const x=event.clientX-rhythmBounds.left,y=event.clientY-rhythmBounds.top;
+  const wasInside=rhythmPointer;
+  const now=performance.now();
+  hitRhythmSegment(wasInside?rhythmPointerX:x,wasInside?rhythmPointerY:y,x,y,now);
+  if(!wasInside) rhythmTrailCount=0;
+  if(!reduced.matches&&(!wasInside||Math.hypot(x-rhythmPointerX,y-rhythmPointerY)>3)) {
+    rhythmTrailX[rhythmTrailHead]=x;rhythmTrailY[rhythmTrailHead]=y;rhythmTrailTime[rhythmTrailHead]=now;
+    rhythmTrailHead=(rhythmTrailHead+1)%rhythmTrailX.length;
+    rhythmTrailCount=Math.min(rhythmTrailCount+1,rhythmTrailX.length);
+  }
+  rhythmPointerX=x;rhythmPointerY=y;rhythmPointer=true;rhythmKeyboardLane=-1;
+}
+rhythmCanvas.addEventListener('pointermove',event=>{
+  if(event.pointerType!=='touch'||event.pointerId===rhythmTouch) rememberRhythmPointer(event);
+});
+rhythmCanvas.addEventListener('pointerdown',event=>{
+  if(rhythmPhase!=='play') return;
+  if(event.pointerType==='touch') {
+    if(rhythmTouch!==null) return;
+    rhythmTouch=event.pointerId;rhythmCanvas.setPointerCapture(event.pointerId);
+  }
+  rememberRhythmPointer(event);
+});
+rhythmCanvas.addEventListener('pointerleave',()=>{if(rhythmTouch===null)rhythmPointer=false;});
+for(const event of ['pointerup','pointercancel','lostpointercapture']) {
+  rhythmCanvas.addEventListener(event,e=>{
+    if(e.pointerId===rhythmTouch){rhythmPointer=false;rhythmTouch=null;}
+  });
+}
+rhythmBoard.addEventListener('keydown',event=>{
+  if(rhythmPhase!=='play'||event.repeat) return;
+  const lane=['Digit1','Digit2','Digit3','Digit4'].indexOf(event.code);
+  if(lane<0) return;
+  event.preventDefault();rhythmKeyboardLane=lane;rhythmPointer=false;
+  const now=performance.now(),index=rhythmTargets.findIndex(target=>{
+    const y=rhythmTargetY(target,now);
+    return target.lane===lane&&y>=0&&y<=rhythmHeight;
+  });
+  if(index>=0) hitRhythm(index,now);
+});
+function drawRhythm(now) {
+  const c=rhythmCtx;
+  c.clearRect(0,0,rhythmWidth,rhythmHeight);
+  const short=reduced.matches;
+  for(let lane=0;lane<4;lane++) {
+    const strength=rhythmBands[lane],x=rhythmLaneX(lane);
+    c.globalAlpha=.13+strength*.38;
+    c.fillStyle=rhythmColors[lane];c.fillRect(x-18,0,36,2);
+    c.globalAlpha=.12+strength*.23;
+    const column=rhythmWidth*.225;
+    c.drawImage(rhythmGlow[lane],x-column/2,-rhythmHeight*.5,column,rhythmHeight*1.17);
+    c.globalAlpha=.26+strength*.22;
+    c.strokeStyle=rhythmColors[lane];c.lineWidth=1;
+    c.beginPath();c.moveTo(x-16,rhythmHeight-18);c.lineTo(x-7,rhythmHeight-18);
+    c.moveTo(x+7,rhythmHeight-18);c.lineTo(x+16,rhythmHeight-18);c.stroke();
+    c.font='600 11px Rubik,system-ui';c.textAlign='center';c.textBaseline='middle';
+    c.fillText(String(lane+1),x,rhythmHeight-18);
+    if(rhythmKeyboardLane===lane&&rhythmPhase==='play') {
+      c.globalAlpha=.19;c.fillRect(x-rhythmWidth/8,0,rhythmWidth/4,rhythmHeight);
+    }
+  }
+  for(const t of rhythmTargets) {
+    const x=rhythmTargetX(t),y=rhythmTargetY(t,now),diameter=rhythmRadius*3.4;
+    if(!short) {
+      c.globalAlpha=.36;
+      c.drawImage(rhythmGlow[t.lane],x-diameter*.17,y-diameter*.97,diameter*.34,diameter);
+    }
+    c.globalAlpha=1;c.drawImage(rhythmSpirits[t.lane],x-diameter/2,y-diameter/2,diameter,diameter);
+  }
+  for(let i=rhythmBursts.length-1;i>=0;i--) {
+    const burst=rhythmBursts[i],age=(now-burst.at)/650;
+    if(age>=1) {rhythmBursts.splice(i,1);continue;}
+    const color=rhythmColors[burst.lane];
+    const puff=clamp((now-burst.at)/220,0,1);
+    if(puff<1) {
+      const size=mix(.72,1.66,short?0:puff)*rhythmRadius;
+      c.globalAlpha=(1-puff)**1.6*.58;
+      c.drawImage(smoke,burst.x-size/2,burst.y-size/2,size,size);
+      if(!short) {
+        const w=size*.65,move=puff*rhythmRadius*.27;
+        c.drawImage(smoke,burst.x-w*.9-move,burst.y-w*.62,w,w);
+        c.drawImage(smoke,burst.x+w*.05+move,burst.y-w*.70,w,w);
+      }
+    }
+    const radius=rhythmRadius*(short?1:1+age*1.55);
+    c.globalAlpha=(1-age)*.8;c.strokeStyle=color;c.lineWidth=1.6;
+    c.beginPath();c.arc(burst.x,burst.y,radius,0,tau);c.stroke();
+    if(!short) for(let j=0;j<9;j++) {
+      const turn=j*tau/9+burst.lane*.43;
+      const x=burst.x+Math.cos(turn)*radius*(1+j%2*.2),y=burst.y+Math.sin(turn)*radius;
+      c.globalAlpha=(1-age)*.88;c.drawImage(glints[burst.lane],x-7,y-7,14,14);
+    }
+    c.globalAlpha=1-age;c.fillStyle='#fff3db';c.font='700 14px Rubik,system-ui';c.textAlign='center';
+    c.fillText('+'+burst.award,burst.x,clamp(burst.y-18-(short?0:age*28),18,rhythmHeight-8));
+  }
+  if(!short&&rhythmPhase==='play') {
+    for(let i=0;i<rhythmTrailCount;i++) {
+      const index=(rhythmTrailHead+rhythmTrailX.length-rhythmTrailCount+i)%rhythmTrailX.length;
+      const fade=1-(now-rhythmTrailTime[index])/265;
+      if(fade<=0) continue;
+      const size=5+fade*8;
+      c.globalAlpha=fade*.72;
+      c.drawImage(glints[i%4],rhythmTrailX[index]-size/2,rhythmTrailY[index]-size/2,size,size);
+    }
+  }
+  if(rhythmPointer&&rhythmPhase==='play') {
+    const x=rhythmPointerX,y=rhythmPointerY;
+    c.save();c.translate(x,y);c.rotate(.92);
+    c.globalAlpha=.96;c.drawImage(wandSprite,-2,-8,50,16);
+    c.drawImage(glints[0],-12,-12,24,24);c.restore();
+  }
+  c.globalAlpha=1;
+}
+let rhythmPreviousFrame=0;
+function rhythmFrame(now) {
+  if(!rhythmDialog.open||!rhythmCapture.active) return;
+  const level=rhythmCapture.read(rhythmBands,rhythmRise);
+  const onAccent=detectRhythmAccent(now,level);
+  rhythmMeters.forEach((meter,index)=>{meter.style.transform='scaleY('+rhythmBands[index].toFixed(3)+')';});
+  if(rhythmPhase==='ready') {
+    if(level>.025) rhythmSignal=true;
+    const label=rhythmSignal?'Музыка поступает':'Вкладка подключена · ждём звук';
+    if(label!==rhythmLastLabel) {rhythmStatus.textContent=label;rhythmLastLabel=label;}
+  }
+  if(rhythmPhase==='countdown') {
+    const count=Math.ceil((rhythmCountdownEnd-now)/1000);
+    if(count<=0) {
+      rhythmEnd=now+rhythmRoundLength;rhythmPreviousFrame=now;
+      rhythmLastSpawn=now-1600;
+      setRhythmPhase('play');
+    } else if(rhythmLastCount!==String(count)) {
+      rhythmCount.textContent=String(count);rhythmLastCount=String(count);
+    }
+  }
+  if(rhythmPhase==='play') {
+    if(now>=rhythmEnd) {finishRhythm();return;}
+    const seconds=Math.ceil((rhythmEnd-now)/1000);
+    const clock=formatRhythmClock(seconds);
+    if(rhythmClock.textContent!==clock) rhythmClock.textContent=clock;
+    const activity=clamp((rhythmAccentRate-.65)/2.75,0,1);
+    const sinceSpawn=now-rhythmLastSpawn;
+    const difficulty=rhythmDifficulties[rhythmDifficulty];
+    if(rhythmDifficulty===3) {
+      const shiftedLane=detectDominantRhythmBand(now,level);
+      // Strict spacing guarantees at most six spawns in any one-second window.
+      if(rhythmTargets.length<difficulty.limit&&sinceSpawn>=167&&(onAccent||shiftedLane>=0)) {
+        spawnRhythm(now,activity,onAccent,onAccent?highestRhythmAccent():shiftedLane);
+      }
+    } else {
+      const accented=onAccent&&sinceSpawn>=mix(1350,485,activity)/difficulty.spawnRate;
+      const ambient=level>.032&&now-rhythmAccentAt>2000&&sinceSpawn>=2950/difficulty.spawnRate;
+      if(rhythmTargets.length<difficulty.limit&&(accented||ambient)) spawnRhythm(now,activity,accented);
+    }
+    if(rhythmPointer) hitRhythmSegment(rhythmPointerX,rhythmPointerY,rhythmPointerX,rhythmPointerY,now,Math.max(now-50,rhythmPreviousFrame));
+    rhythmPreviousFrame=now;
+    for(let i=rhythmTargets.length-1;i>=0;i--) {
+      const t=rhythmTargets[i];
+      if(now>=t.at+t.fall) {
+        rhythmTargets.splice(i,1);rhythmStreak=0;rhythmScores();
+      }
+    }
+  }
+  drawRhythm(now);
+  rhythmFrameId=requestAnimationFrame(rhythmFrame);
+}
+rhythmButton.addEventListener('click',showRhythm);
+byId('rhythm-connect').addEventListener('click',connectRhythm);
+byId('rhythm-replay').addEventListener('click',connectRhythm);
+rhythmStart.addEventListener('click',startRhythm);
+for(const id of ['rhythm-close','rhythm-back']) byId(id).addEventListener('click',()=>rhythmDialog.close());
+rhythmDialog.addEventListener('close',closeRhythm);
+addEventListener('pagehide',()=>{if(rhythmDialog.open) rhythmDialog.close();clearRhythmCapture();});
+
 if((location.protocol==='http:'||location.protocol==='https:')&&'serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
