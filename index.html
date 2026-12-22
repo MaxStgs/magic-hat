@@ -1568,7 +1568,12 @@ function checkSegment(ax,ay,bx,by,now,record=true) {
       addTrace(star.x,star.y,now);
     }
     sound('star',progress); starHits[progress]=now;
-    emit(star.x,star.y,20,0,.98);emit(star.x,star.y,8,1,.65);
+    if(!reduced.matches) {
+      for(let j=0;j<10;j++) {
+        const angle=j*tau/10+star.phase, dx=Math.cos(angle), dy=Math.sin(angle);
+        emitGlint(star.x+16*dx,star.y+16*dy,dx*72,dy*72,.54,j%2?12:19,j%3);
+      }
+    }
     progress++; start=hit;stage.dataset.progress=String(progress);
     if(progress===stars.length) { charge(now); break; }
     setHint(idleHint());
@@ -1605,6 +1610,73 @@ function drawStarTrail(star,drift,t) {
   ctx.strokeStyle='#ffe1a0';ctx.globalAlpha=(1-t)*.89;ctx.lineWidth=1.6;ctx.stroke();
 }
 
+// The face and silhouette move together, while the hit target stays on the route.
+const starShape=new Path2D();
+for(let i=0;i<10;i++) {
+  const angle=i*Math.PI/5-Math.PI/2, r=i%2?9:15;
+  starShape.lineTo(Math.cos(angle)*r,Math.sin(angle)*r);
+}
+starShape.closePath();
+
+function drawLittleStar(s,color,drift,hitAge,charge) {
+  const awake=color===1, happy=color===2;
+  const dx=tipX-s.x, dy=tipY-s.y;
+  const distance=Math.hypot(dx,dy);
+  const attention=drift&&visible&&!happy?clamp(1-distance/155,0,1):0;
+  const look=attention/Math.max(30,distance);
+  const beat=drift?Math.sin(drift*4+s.phase):0;
+  const pop=drift&&hitAge>=0&&hitAge<430?Math.sin(hitAge/430*Math.PI):0;
+  const zoom=((awake ? 1.06 : happy ? .9 : .78)+.13*attention+.035*beat+.26*pop)*(1-charge*.45);
+  ctx.save();
+  ctx.globalAlpha=1-charge;
+  ctx.translate(s.x,s.y-pop*6);
+  ctx.rotate(beat*.095+dx*look*.32+pop*.32);
+  ctx.scale(zoom,zoom);
+  ctx.drawImage(spark[awake?1:happy?0:3],-34,-34,68,68);
+  ctx.lineJoin='round';
+  ctx.lineWidth=5;
+  ctx.strokeStyle=happy?'#d37a39':awake?'#318d99':'#7469aa';
+  ctx.stroke(starShape);
+  ctx.lineWidth=3;
+  ctx.strokeStyle=ctx.fillStyle=starColors[color];
+  ctx.stroke(starShape);ctx.fill(starShape);
+  ctx.lineCap='round';
+  ctx.strokeStyle='#fff9ed';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(-3,-10);ctx.lineTo(-.5,-14);ctx.stroke();
+  ctx.translate(dx*look*2,dy*look*1.7);
+  const wink=drift&&(drift+s.phase)%3.8<.16;
+  for(let side=-1;side<=1;side+=2) {
+    const x=side*4;
+    ctx.fillStyle=happy?'#f68a67':'#ff9bb5';
+    ctx.beginPath();ctx.ellipse(side*7,2,1.9,1.2,0,0,tau);ctx.fill();
+    ctx.fillStyle=ctx.strokeStyle='#302140';
+    ctx.beginPath();
+    if(happy||wink&&side===1) {
+      ctx.moveTo(x-1.6,-.6);ctx.quadraticCurveTo(x,-4.4,x+1.6,-.6);ctx.stroke();
+    } else {
+      ctx.ellipse(x,-1.6,1.42,2.25,0,0,tau);ctx.fill();
+      ctx.fillStyle='white';ctx.fillRect(x-.65,-3,.95,1);
+    }
+  }
+  ctx.beginPath();ctx.moveTo(-1.85,1.8);ctx.quadraticCurveTo(0,happy?6:4,1.85,1.8);ctx.stroke();
+  ctx.restore();
+}
+
+function drawGuide(now) {
+  if(!progress||progress>=stars.length||state!=='idle'||reduced.matches) return;
+  const from=stars[progress-1], to=stars[progress];
+  const t=(now-starHits[progress-1])/480;
+  if(t<0||t>1) return;
+  for(let i=0;i<6;i++) {
+    const f=t-i*.025;
+    if(f<0) break;
+    const r=11-i*1.5;
+    ctx.globalAlpha=Math.sin(f*Math.PI);
+    ctx.drawImage(i?spark[0]:glints[0],mix(from.x,to.x,f)-r,mix(from.y,to.y,f)-r,2*r,2*r);
+  }
+  ctx.globalAlpha=1;
+}
+
 function drawStars(now) {
   if(!stars.length || (state!=='idle'&&state!=='charging')) return;
   const chargeDuration=nextStateAt-stateSince;
@@ -1637,13 +1709,13 @@ function drawStars(now) {
     }
   }
   drawSoftTrace(now,1-chargeProgress);
+  drawGuide(now);
   ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='600 11px Rubik,system-ui,sans-serif';
   for(let i=0;i<stars.length;i++) {
     const s=stars[i], color=i<progress||state==='charging'?2:i===progress?1:0;
     const wave=drift?Math.sin(now*.0058)*.5+.5:.55;
-    const radius=(color===1?61+wave*7:color===2?51:41)*(1-chargeProgress*.45);
-    ctx.globalAlpha=1-chargeProgress;
-    ctx.drawImage(starsprites[color],s.x-radius/2,s.y-radius/2,radius,radius);
+    const hitAge=starHits[i]?now-starHits[i]:-1;
+    drawLittleStar(s,color,drift,hitAge,chargeProgress);
     if(color===1) {
       ctx.globalAlpha=.46+wave*.22;
       ctx.strokeStyle='#84e7df';ctx.lineWidth=1;ctx.beginPath();
@@ -1654,7 +1726,6 @@ function drawStars(now) {
       ctx.moveTo(s.x+Math.cos(direction+Math.PI)*(22+wave*2),s.y+Math.sin(direction+Math.PI)*(22+wave*2));
       ctx.arc(s.x,s.y,22+wave*2,direction+Math.PI,direction+Math.PI+.69);ctx.stroke();
     }
-    const hitAge=now-starHits[i];
     if(drift&&starHits[i]&&hitAge>=0&&hitAge<460) {
       const fade=hitAge/460;
       ctx.globalAlpha=(1-fade)*.7;
