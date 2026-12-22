@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Magic Hat — магия оценок</title>
 <style>
-:root{color-scheme:dark;--ink:#f4efff;--muted:#b7a9d1;--gold:#ffd36b;--pink:#ff5ccf;--blue:#5fd6ff;--panel:rgba(30,18,59,.93)}*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{font-family:Rubik,system-ui,sans-serif;background:#140b2e;color:var(--ink)}button,input,select{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button{cursor:pointer}#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:none;background:radial-gradient(ellipse at 50% 46%,#432078 0%,#281451 38%,#140b2e 80%)}#scene{position:absolute;width:100%;height:100%;inset:0;overflow:visible}.rays{animation:breathe 7s ease-in-out infinite alternate}.ambient{animation:breathe 5s ease-in-out infinite alternate}.ear{transform-box:fill-box;transform-origin:50% 100%;animation:ear-sway 3s ease-in-out infinite alternate}.ear.right{animation-duration:3.8s;animation-delay:-1.5s}.ear-lean,.ear-tilt{transform-box:fill-box;transform-origin:50% 100%}#rabbit{transform:translateY(148px);transition:transform .75s cubic-bezier(.22,1.35,.35,1)}#rabbit.dip{transform:translateY(175px);transition-duration:.35s}#rabbit.up{transform:translateY(0)}#rabbit.bye{transform:translateY(175px);transition:transform .7s cubic-bezier(.55,0,.8,.2)}#rabbit.up .rabbit-body{animation:hop 2.4s ease-in-out infinite 1s}#rabbit.up .card{animation:card-in .5s both .25s}#rabbit.bye .card{opacity:0;transform:scaleX(.05)}.card{transform-box:fill-box;transform-origin:center;transition:opacity .2s,transform .25s}.rabbit-body{transform-origin:300px 330px}.rabbit-eyelid{animation:blink 5s infinite}.vignette{pointer-events:none}#magic-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}.brand{position:fixed;top:28px;left:32px;z-index:8;pointer-events:none;display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,211,107,.35);border-radius:11px;color:var(--gold);background:rgba(38,22,65,.7);font-size:20px}.brand-name{font-weight:700;font-size:15px;letter-spacing:.04em}.brand-sub{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#b8a4d1;margin-top:3px}.toolbar{position:fixed;top:26px;right:30px;display:flex;gap:8px;z-index:12}.icon-button{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(229,211,255,.16);border-radius:13px;background:rgba(35,21,65,.75);transition:background .2s,border-color .2s,transform .2s}.icon-button:hover{background:#422660;border-color:#ad74bc;transform:translateY(-2px)}.icon-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.sound-prompt{animation:sound-pulse 2s infinite}.instruction{position:fixed;z-index:8;top:31px;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:11px;padding:12px 19px;border:1px solid rgba(229,211,255,.13);background:rgba(28,16,56,.7);border-radius:100px;color:#ddd2ed;font-size:12px;pointer-events:none}.instruction .spark{color:var(--gold);font-size:17px;line-height:0}.bottom-note{position:fixed;z-index:8;bottom:30px;left:32px;pointer-events:none;color:#b5a2c9;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.bottom-note b{color:#dfc6e8;font-weight:500}.history-mini{position:fixed;z-index:8;right:31px;bottom:27px;display:flex;align-items:center;gap:7px;pointer-events:none}.history-mini:empty{display:none}.history-mini span{min-width:30px;height:30px;padding:0 7px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(31,18,57,.7);color:#e5d6e8;font-size:11px}.history-mini:before{content:'НЕДАВНО';font-size:9px;letter-spacing:.14em;color:#ac99bf;margin-right:5px}.overlay{position:fixed;inset:0;z-index:20;background:rgba(10,5,25,.72);display:flex;justify-content:flex-end}.overlay[hidden]{display:none}.panel{width:min(440px,100%);height:100%;overflow:auto;background:#20123d;border-left:1px solid rgba(255,255,255,.1);padding:30px 32px 38px;box-shadow:-20px 0 70px rgba(6,2,20,.25)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px}.eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;color:#e79ecf;text-transform:uppercase}.panel h1{font-size:27px;letter-spacing:-.04em;margin:8px 0 0}.panel-intro{font-size:13px;line-height:1.6;color:var(--muted);margin:-18px 0 28px}[hidden]{display:none!important}.field{display:block;margin:0 0 21px}.field>span,.section-label{display:block;font-size:11px;letter-spacing:.06em;font-weight:600;color:#e8dcef;margin-bottom:9px}.field small{display:block;margin-top:7px;color:#a998be;font-size:11px;line-height:1.4}.field select,.field input{width:100%;height:45px;padding:0 13px;border:1px solid #57416f;border-radius:10px;background:#2c1b4a;color:#fff}.field input::placeholder{color:#8e7ba6}.field select{appearance:auto}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.divider{height:1px;background:rgba(255,255,255,.1);margin:26px 0}.share-button{width:100%;height:45px;border:1px solid rgba(255,211,107,.45);border-radius:10px;background:rgba(255,211,107,.1);color:#ffe2a0;font-weight:600;font-size:13px}.share-button:hover{background:rgba(255,211,107,.18)}.history-head{display:flex;justify-content:space-between;align-items:center}.text-button{border:0;background:none;color:#bb9bc7;font-size:11px;padding:6px}.text-button:hover{color:white}#history-list{display:flex;gap:7px;flex-wrap:wrap;list-style:none;padding:0;margin:13px 0 0}#history-list li{padding:8px 11px;background:#34204f;border-radius:9px;font-size:12px}#history-list:empty:after{content:'Пока здесь пусто';font-size:12px;color:#9989ae}.shortcut{color:#8f7da7;font-size:11px;line-height:1.7;margin-top:25px}kbd{font:inherit;color:#d9c9e8;border:1px solid #59436d;border-radius:4px;padding:1px 5px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes breathe{from{opacity:.55}to{opacity:1}}@keyframes ear-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes hop{0%,85%,100%{transform:translateY(0)}90%{transform:translateY(-7px)}95%{transform:translateY(1px)}}@keyframes card-in{from{opacity:0;transform:scaleX(.05)}to{opacity:1;transform:scaleX(1)}}@keyframes blink{0%,45%,48%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.08)}}@keyframes sound-pulse{50%{border-color:rgba(255,211,107,.7);color:#ffe19b}}@media(max-width:700px){.brand{top:19px;left:18px}.brand-sub{display:none}.toolbar{top:16px;right:16px;gap:5px}.icon-button{width:39px;height:39px}.instruction{top:auto;bottom:70px;max-width:calc(100% - 32px);white-space:normal;text-align:center;justify-content:center;line-height:1.4;padding:11px 16px}.bottom-note{bottom:22px;left:18px;font-size:9px}.history-mini{right:18px;bottom:17px}.history-mini:before{display:none}.history-mini span{width:25px;min-width:25px;height:25px;padding:0 4px;font-size:10px}.panel{padding:25px 22px}.brand-name{font-size:13px}}@media(max-height:500px){.instruction{top:16px;bottom:auto}.brand{top:17px}.toolbar{top:12px}.bottom-note,.history-mini{bottom:12px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+:root{color-scheme:dark;--ink:#f4efff;--muted:#b7a9d1;--gold:#ffd36b;--pink:#ff5ccf;--blue:#5fd6ff;--panel:rgba(30,18,59,.93)}*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{font-family:Rubik,system-ui,sans-serif;background:#140b2e;color:var(--ink)}button,input,select{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button{cursor:pointer}#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:none;background:radial-gradient(ellipse at 50% 46%,#432078 0%,#281451 38%,#140b2e 80%)}#scene{position:absolute;width:100%;height:100%;inset:0;overflow:visible}.rays{animation:breathe 7s ease-in-out infinite alternate}.ambient{animation:breathe 5s ease-in-out infinite alternate}.ear{transform-box:fill-box;transform-origin:50% 100%;animation:ear-sway 3s ease-in-out infinite alternate}.ear.right{animation-duration:3.8s;animation-delay:-1.5s}.ear-lean,.ear-tilt{transform-box:fill-box;transform-origin:50% 100%}#rabbit{transform:translateY(156px);transition:transform .75s cubic-bezier(.22,1.35,.35,1)}#rabbit.dip{transform:translateY(175px);transition-duration:.35s}#rabbit.up{transform:translateY(0)}#rabbit.bye{transform:translateY(175px);transition:transform .7s cubic-bezier(.55,0,.8,.2)}.card{transform-box:fill-box;transform-origin:center;transition:opacity .2s,transform .25s}.vignette{pointer-events:none}#magic-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}.brand{position:fixed;top:28px;left:32px;z-index:8;pointer-events:none;display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,211,107,.35);border-radius:11px;color:var(--gold);background:rgba(38,22,65,.7);font-size:20px}.brand-name{font-weight:700;font-size:15px;letter-spacing:.04em}.brand-sub{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#b8a4d1;margin-top:3px}.toolbar{position:fixed;top:26px;right:30px;display:flex;gap:8px;z-index:12}.icon-button{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(229,211,255,.16);border-radius:13px;background:rgba(35,21,65,.75);transition:background .2s,border-color .2s,transform .2s}.icon-button:hover{background:#422660;border-color:#ad74bc;transform:translateY(-2px)}.icon-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.sound-prompt{animation:sound-pulse 2s infinite}.instruction{position:fixed;z-index:8;top:31px;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:11px;padding:12px 19px;border:1px solid rgba(229,211,255,.13);background:rgba(28,16,56,.7);border-radius:100px;color:#ddd2ed;font-size:12px;pointer-events:none}.instruction .spark{color:var(--gold);font-size:17px;line-height:0}.bottom-note{position:fixed;z-index:8;bottom:30px;left:32px;pointer-events:none;color:#b5a2c9;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.bottom-note b{color:#dfc6e8;font-weight:500}.history-mini{position:fixed;z-index:8;right:31px;bottom:27px;display:flex;align-items:center;gap:7px;pointer-events:none}.history-mini:empty{display:none}.history-mini span{min-width:30px;height:30px;padding:0 7px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(31,18,57,.7);color:#e5d6e8;font-size:11px}.history-mini:before{content:'НЕДАВНО';font-size:9px;letter-spacing:.14em;color:#ac99bf;margin-right:5px}.overlay{position:fixed;inset:0;z-index:20;background:rgba(10,5,25,.72);display:flex;justify-content:flex-end}.overlay[hidden]{display:none}.panel{width:min(440px,100%);height:100%;overflow:auto;background:#20123d;border-left:1px solid rgba(255,255,255,.1);padding:30px 32px 38px;box-shadow:-20px 0 70px rgba(6,2,20,.25)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px}.eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;color:#e79ecf;text-transform:uppercase}.panel h1{font-size:27px;letter-spacing:-.04em;margin:8px 0 0}.panel-intro{font-size:13px;line-height:1.6;color:var(--muted);margin:-18px 0 28px}[hidden]{display:none!important}.field{display:block;margin:0 0 21px}.field>span,.section-label{display:block;font-size:11px;letter-spacing:.06em;font-weight:600;color:#e8dcef;margin-bottom:9px}.field small{display:block;margin-top:7px;color:#a998be;font-size:11px;line-height:1.4}.field select,.field input{width:100%;height:45px;padding:0 13px;border:1px solid #57416f;border-radius:10px;background:#2c1b4a;color:#fff}.field input::placeholder{color:#8e7ba6}.field select{appearance:auto}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.divider{height:1px;background:rgba(255,255,255,.1);margin:26px 0}.share-button{width:100%;height:45px;border:1px solid rgba(255,211,107,.45);border-radius:10px;background:rgba(255,211,107,.1);color:#ffe2a0;font-weight:600;font-size:13px}.share-button:hover{background:rgba(255,211,107,.18)}.history-head{display:flex;justify-content:space-between;align-items:center}.text-button{border:0;background:none;color:#bb9bc7;font-size:11px;padding:6px}.text-button:hover{color:white}#history-list{display:flex;gap:7px;flex-wrap:wrap;list-style:none;padding:0;margin:13px 0 0}#history-list li{padding:8px 11px;background:#34204f;border-radius:9px;font-size:12px}#history-list:empty:after{content:'Пока здесь пусто';font-size:12px;color:#9989ae}.shortcut{color:#8f7da7;font-size:11px;line-height:1.7;margin-top:25px}kbd{font:inherit;color:#d9c9e8;border:1px solid #59436d;border-radius:4px;padding:1px 5px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes breathe{from{opacity:.55}to{opacity:1}}@keyframes ear-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes sound-pulse{50%{border-color:rgba(255,211,107,.7);color:#ffe19b}}@media(max-width:700px){.brand{top:19px;left:18px}.brand-sub{display:none}.toolbar{top:16px;right:16px;gap:5px}.icon-button{width:39px;height:39px}.instruction{top:auto;bottom:70px;max-width:calc(100% - 32px);white-space:normal;text-align:center;justify-content:center;line-height:1.4;padding:11px 16px}.bottom-note{bottom:22px;left:18px;font-size:9px}.history-mini{right:18px;bottom:17px}.history-mini:before{display:none}.history-mini span{width:25px;min-width:25px;height:25px;padding:0 4px;font-size:10px}.panel{padding:25px 22px}.brand-name{font-size:13px}}@media(max-height:500px){.instruction{top:16px;bottom:auto}.brand{top:17px}.toolbar{top:12px}.bottom-note,.history-mini{bottom:12px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 49%,transparent 35%,#0b051c66 100%)}
 .rays{animation:rays-breathe 7s ease-in-out infinite alternate}
@@ -22,11 +22,107 @@
 [data-hover=true] .hat-layer{filter:brightness(1.23) saturate(1.2)}
 @keyframes hat-charge{0%,100%{transform:none}20%{transform:translateX(-4px) scale(1.03,.96)}40%{transform:translateX(5px) scale(1.06,.9)}60%{transform:translateX(-6px) scale(1.045,.93)}82%{transform:translateX(5px) scale(1.08,.88)}}
 #rabbit.up{transform:translateY(-43px)}
-#rabbit.up .rabbit-body{animation:landing .77s both,hop 2.4s ease-in-out infinite 1s}
-@keyframes landing{0%,57%,100%{scale:1}70%{scale:1.04 .95}85%{scale:.98 1.035}}
+.sneeze-eyes{opacity:0}
+#rabbit.sneezing .rabbit-eyelid{opacity:0}
+#rabbit.sneezing .sneeze-eyes{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  #rabbit.up.sneezing .rabbit-body{animation:achoo 1s both}
+  #rabbit.up.sneezing .muzzle{animation:sniff .32s 3}
+  #rabbit.up.sneezing .presentation{animation:card-bounce 1s both}
+  #rabbit.up.sneezing .ear-tilt{animation:ear-fling 1s both}
+  #rabbit.up.sneezing .ear-tilt+.ear-tilt{animation-delay:0}
+  #stage:has(.sneezing) .hat-layer{animation:recoil .55s .4s}
+}
+@keyframes achoo{
+  18%{transform:translateY(-5px) rotate(-4deg)}
+  36%{transform:translateY(-10px) scale(.96,1.08) rotate(5deg)}
+  47%{transform:translateY(9px) scale(1.13,.77) rotate(-5deg)}
+  64%{transform:translateY(-4px) scale(.97,1.06)}
+  80%{transform:scale(1.02,.97)}
+}
+@keyframes ear-fling{
+  36%{transform:rotate(calc(var(--swing,1)*9deg))}
+  52%{transform:rotate(calc(var(--swing,1)*-44deg))}
+  73%{transform:rotate(calc(var(--swing,1)*12deg))}
+  88%{transform:rotate(calc(var(--swing,1)*-5deg))}
+}
+@keyframes card-bounce{
+  36%{transform:translateY(-3px)}
+  48%{transform:translateY(9px) rotate(4deg)}
+  67%{transform:translateY(-3px) rotate(-2deg)}
+}
+.happy-eyes,.affection{opacity:0}
+#rabbit.content .rabbit-eyelid{opacity:0}
+#rabbit.content .happy-eyes{opacity:1}
+#rabbit.content .affection{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .happy-eyes,.rabbit-eyelid,.affection{transition:opacity .12s}
+  #rabbit.up .breathing{transform-origin:300px 370px;animation:breathe-in 3s ease-in-out infinite}
+  #rabbit.up .paw{animation:grip 2.8s ease-in-out infinite}
+  #rabbit.up #paw-right{animation-delay:-1.4s}
+  #rabbit.content .paw{animation:snuggle .64s ease-in-out infinite alternate}
+  #rabbit.content .heart{animation:heart-rise 1.48s ease-out infinite both}
+  #rabbit.content .heart:last-child{animation-delay:.64s}
+  [data-state=idle] .hat-layer{animation:hat-breathe 3.8s ease-in-out infinite}
+  [data-state=idle] .gem-light{animation:gem-pulse 3.8s ease-in-out infinite}
+  [data-state=reveal]:has(.content) .gem-light{animation:gem-pulse .84s ease-in-out infinite}
+}
+@keyframes breathe-in{50%{transform:translateY(-2px) scale(1.012,1.015)}}
+@keyframes grip{0%,55%,100%{transform:none}72%{transform:translateY(-4px)}85%{transform:translateY(1px)}}
+@keyframes snuggle{to{transform:translate(var(--hug),-6px)}}
+@keyframes heart-rise{
+  from{opacity:0;transform:translateY(6px) scale(.5)}
+  22%,55%{opacity:1}
+  to{opacity:0;transform:translate(9px,-48px) scale(1.12)}
+}
+.heart{transform-box:fill-box;transform-origin:center}
+@keyframes hat-breathe{50%{transform:scale(1.009,.976)}}
+@keyframes gem-pulse{0%,100%{opacity:.12}50%{opacity:.65}}
+.rabbit-body{transform-origin:300px 269px}
+.rabbit-eyelid{transform-origin:300px 243px}
+.muzzle{transform-origin:300px 257px}
+.presentation{transform-origin:300px 305px}
+@media (prefers-reduced-motion:no-preference){
+  #rabbit.up .rabbit-body{animation:nod .88s ease-out,curiosity 4.8s 1s ease-in-out infinite}
+  #rabbit.up .rabbit-eyelid{animation:blink 3.6s .45s infinite}
+  #rabbit.up .muzzle{animation:sniff 2.4s .72s infinite}
+  #rabbit.up .ear-tilt{animation:flop .94s both}
+  #rabbit.up .ear-tilt+.ear-tilt{animation-delay:.06s;--swing:-1}
+  #rabbit.up .presentation{animation:offer .68s ease-out both}
+  #rabbit.bye .rabbit-body{animation:bow .46s both}
+  [data-state=reveal] .hat-layer{animation:recoil .55s ease-out}
+}
+@keyframes nod{
+  0%{transform:scale(.94,1.08) rotate(-6deg)}
+  43%{transform:scale(1.05,.94) rotate(4deg)}
+  69%{transform:scale(.98,1.03) rotate(-2deg)}
+  100%{transform:none}
+}
+@keyframes curiosity{
+  0%,100%{transform:none}
+  24%,36%{transform:translateY(-3px) rotate(-2.5deg)}
+  58%{transform:translateY(1px)}
+  81%{transform:translateY(-2px) rotate(2deg)}
+}
+@keyframes blink{0%,20%,26%,81%,86%,100%{transform:none}23%,83.5%{transform:scaleY(.06)}}
+@keyframes sniff{0%,15%,30%,100%{transform:none}8%,22%{transform:translateY(-2px) scale(1.05,.93)}}
+@keyframes flop{
+  0%{transform:rotate(calc(var(--swing,1)*-25deg))}
+  34%{transform:rotate(calc(var(--swing,1)*10deg))}
+  53%{transform:rotate(calc(var(--swing,1)*-12deg))}
+  75%{transform:rotate(calc(var(--swing,1)*4deg))}
+  100%{transform:none}
+}
+@keyframes offer{
+  0%,14%{transform:translateY(34px) rotate(-8deg)}
+  55%{transform:translateY(-5px) rotate(3deg)}
+  78%{transform:translateY(2px) rotate(-1deg)}
+  100%{transform:none}
+}
+@keyframes bow{to{transform:translateY(14px) rotate(9deg)}}
+@keyframes recoil{28%{transform:scale(1.06,.92)}62%{transform:scale(.98,1.04)}}
 #rabbit.dip .ear-tilt{rotate:var(--curl,-18deg)}#rabbit.dip .ear-tilt+.ear-tilt{--curl:20deg}
 .ear-tilt{transition:rotate .35s}
-#rabbit.up .rabbit-eyelid{animation:blink 2.8s 1 both}
 .ear{animation:ear-twitch 4.1s ease-in-out infinite}
 .ear.right{animation-duration:5.2s}
 @keyframes ear-twitch{0%,100%{transform:rotate(-3deg)}37%{transform:rotate(3deg)}42%{transform:rotate(-4deg)}50%{transform:rotate(2deg)}72%{transform:rotate(3deg)}}
@@ -37,7 +133,7 @@
 @media (prefers-reduced-motion:no-preference){[data-exit=dove] #rabbit.bye{transition-delay:.24s}}
 [data-state=hiding] .dais-illumination{opacity:.72}
 @keyframes card-present{
-  from{opacity:0;transform:translateY(13px) rotate(-8deg)}
+  from{opacity:0;transform:scale(.8,.3)}
   to{opacity:1;transform:translateY(0) rotate(0)}
 }
 @keyframes card-lower{from{opacity:1}to{opacity:0;transform:translateY(12px) rotate(7deg)}}
@@ -54,6 +150,25 @@
 .panel button:disabled{opacity:.5;cursor:default}
 @media (max-width:700px){.instruction{bottom:53px;width:max-content}}
 @media (max-width:700px) and (max-height:500px){.instruction{top:auto;bottom:40px}}
+.canopy{opacity:.82}
+.star-dial{opacity:0;transform:scale(.62);transition:opacity .55s,transform .74s cubic-bezier(.16,.76,.26,1.22)}
+[data-state=charging] .star-dial{opacity:.4;transform:scale(.78)}
+[data-state=reveal] .star-dial{opacity:1;transform:scale(1)}
+.hat-glow{opacity:.48;transition:opacity .4s}
+.gem-light{opacity:0;transition:opacity .3s}
+[data-hover=true] .hat-glow,[data-state=charging] .hat-glow,[data-state=reveal] .hat-glow{opacity:1}
+[data-hover=true] .gem-light,[data-state=reveal] .gem-light{opacity:.48}
+[data-state=charging] .gem-light{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  [data-state=reveal] .star-dial{animation:rotate-dial 36s linear infinite}
+  .twinkles{animation:breathe 1.8s ease-in-out infinite alternate}
+  .canopy{animation:breathe 7s ease-in-out infinite alternate}
+  [data-state=charging] .hat-layer{animation-duration:var(--charge-time)}
+}
+@keyframes rotate-dial{to{rotate:1turn}}
+@media(max-aspect-ratio:3/4){
+  #scene{width:124%;left:-12%}
+}
 .celestial-light{opacity:.26;transition:opacity .6s} [data-progress="3"] .celestial-light,[data-progress="4"] .celestial-light,[data-progress="5"] .celestial-light,[data-state="charging"] .celestial-light{opacity:.9}.vignette{background:radial-gradient(ellipse at 50% 49%,transparent 42%,#060a17aa 100%)}.brand-mark,.icon-button,.instruction{background:#121829e8;border-color:#ab93724a}.brand-mark{color:#f5cca0}.instruction{color:#eee2d5}
 
 :root{--ink:#f7ecdf;--muted:#b9b3c9;--gold:#ffcf94;--blue:#8de9df}
@@ -178,13 +293,30 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:700px){.brand{top:max(13px,env(safe-area-inset-top));gap:7px}.brand-name{font-size:12px}.history-mini span{line-height:23px}}
 @media(max-width:380px){.set-save{grid-template-columns:1fr}}
 
-#start-dialog{width:min(390px,calc(100vw - 32px));margin:auto;padding:28px 25px 24px;
-  max-height:calc(100dvh - 32px);border:1px solid #dfe9ff55;border-radius:26px;
-  background:linear-gradient(155deg,#343b53,#172139 72%);color:#f8edf3;
-  box-shadow:inset 0 1px 1px #f4ecff50,0 18px 68px #070914ab;text-align:center}
-#start-dialog::backdrop{background:#080b1877}
-#start-dialog h1{font-size:clamp(23px,6vw,32px);line-height:1.13;margin:0 0 22px;font-family:Georgia,serif}
-#start-dialog button{font-size:15px;min-height:48px}
+/* Keep the live stage visible between the title and the action. */
+body:has(#start-dialog[open]) :is(.brand,.toolbar,.instruction,.history-mini,#magic-canvas){visibility:hidden}
+#start-dialog{
+  inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
+  padding:0;border:0;background:transparent;color:#fff4db;text-align:center
+}
+#start-dialog::backdrop{background:transparent}
+.intro-title{position:absolute;bottom:62%;width:100%;padding:0 12px}
+.intro-title span{font:600 clamp(10px,1.55vh,14px) system-ui;letter-spacing:.24em;text-transform:uppercase;color:#ffcf94}
+#start-title{
+  font:normal clamp(40px,min(16vw,12vh),124px)/1 Georgia,serif;
+  letter-spacing:-.055em;margin:1.6vh 0 0;text-shadow:0 4px 32px #ffae8859
+}
+#start-button{
+  position:absolute;bottom:max(7%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:22px;width:min(254px,80vw);
+  height:clamp(42px,7vh,60px);border:1px solid #fff1bd;border-radius:99px;
+  background:linear-gradient(#ffe8b6,#ffb878);color:#28132f;font-size:17px;font-weight:600;
+  box-shadow:inset 0 -3px #be644b55,0 6px 36px #ff926a40
+}
+#start-button:hover{filter:brightness(1.1)}
+#start-button:focus:not(:focus-visible){outline:none}
+@media(max-height:460px){#start-button{bottom:4%;height:39px}}
+@media(max-aspect-ratio:3/5){#start-button{bottom:16%}}
 #rhythm-button{pointer-events:auto;display:inline-flex;width:auto;align-items:center;justify-content:center;gap:7px;border-radius:999px;min-height:44px;padding:0 12px;font-size:13px;font-weight:600;line-height:1.15;background:linear-gradient(155deg,#525974,#202a44);border:1px solid #dfe9ff4f;color:#f8d7a0;box-shadow:inset 0 1px 1px #fff3,0 6px 22px #05081871}
 #rhythm-dialog{--rim:#ced9f431;--cream:#ffe6bc;color:#faf0e7;background:radial-gradient(ellipse at 86% 0%,#51425970,transparent 58%),linear-gradient(145deg,#29354a,#161f34 66%,#20263b);border:1px solid #b6c4df66;border-radius:24px;width:min(460px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;box-shadow:inset 0 1px 1px #fff3,0 24px 80px #040812b3;overflow:auto;overscroll-behavior:contain}
 #rhythm-dialog::backdrop{background:#080c19a6}
@@ -267,7 +399,20 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 #rhythm-summary div{display:grid;gap:3px;padding:8px 4px;border:1px solid var(--rim);border-radius:8px}
 #rhythm-summary strong{font-size:20px;color:var(--cream)}
 @media(max-width:720px){.brand{gap:4px}#rhythm-button,#help-button{flex:none}#rhythm-bands>div{font-size:10px}}
-@media(max-width:520px){.brand-name{display:none}}
+@media(max-width:1120px){.brand-name{display:none}}
+@media(min-width:701px) and (max-width:930px){
+  #rhythm-button{width:44px}
+  #rhythm-button span{display:none}
+}
+@media(min-width:701px) and (max-width:790px){
+  .instruction{max-width:calc(100vw - 380px);top:14px}
+}
+@media(max-width:700px) and (max-height:420px){
+  .instruction{bottom:8px;min-height:34px;padding:6px 12px;font-size:12px}
+  .history-mini{bottom:12px;right:9px}
+  .history-mini span:nth-child(n+3){display:none}
+  .instruction{max-width:calc(100vw - 150px)}
+}
 @media(max-width:390px){
   #rhythm-button{max-width:96px;padding-inline:8px;gap:5px;font-size:12px}
   #rhythm-button svg{width:16px;height:16px}
@@ -279,12 +424,101 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <main id="stage" tabindex="-1" aria-label="Волшебная сцена">
 <svg id="scene" viewBox="0 -60 600 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
 <defs>
+<radialGradient id="portal">
+  <stop stop-color="#fff5ce"/><stop offset=".23" stop-color="#ff95d9"/>
+  <stop offset=".57" stop-color="#b358ff" stop-opacity=".64"/><stop offset="1" stop-color="#5137cd" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="spectrum">
+  <stop stop-color="#b377ff" stop-opacity="0"/><stop offset=".24" stop-color="#e780f5"/>
+  <stop offset=".5" stop-color="#ffe8aa"/><stop offset=".78" stop-color="#68f7ef"/>
+  <stop offset="1" stop-color="#4f5cfe" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="curtain" x2="0" y2="1">
+  <stop stop-color="#3b49dd" stop-opacity="0"/><stop offset=".73" stop-color="#8250dc" stop-opacity=".22"/>
+  <stop offset="1" stop-color="#eb8aff" stop-opacity=".61"/>
+</linearGradient>
+<linearGradient id="reflection" x2="0" y2="1">
+  <stop stop-color="#e1a3fc" stop-opacity=".22"/><stop offset="1" stop-color="#6146a4" stop-opacity="0"/>
+</linearGradient>
+<path id="jewel" d="M0 -12Q1 -1 8 0Q1 1 0 12Q-1 1 -8 0Q-1 -1 0 -12" fill="#ffe2a0"/>
+<g id="pendant" stroke="#f4c989" stroke-width=".8">
+  <path d="M0 -680V-34M0 -29V-19"/>
+  <circle cy="-32" r="2" fill="#ffe5aa"/>
+  <path d="M0 -19L12 0 0 19 -12 0Z" fill="#181933"/>
+  <use href="#jewel"/>
+  <path d="M0 19v13"/><circle cy="33" r="1.6" fill="#ffe5ab"/>
+</g>
+<g id="dial-sector">
+  <path d="M0 -202l6 10 -6 10 -6 -10Z" fill="#573e72" stroke="#ffd99e"/>
+  <path d="M0 -196v8M-10 -192h-6m26 0h6M-1 -211h2" stroke="#fff1cd" stroke-width="1.8"/>
+  <circle cy="-192" r="2" transform="rotate(15)" fill="#ffdfab"/>
+</g>
+<g id="dial-quarter">
+  <use href="#dial-sector"/><use href="#dial-sector" transform="rotate(30)"/><use href="#dial-sector" transform="rotate(60)"/>
+</g>
 <linearGradient id="hat" x1="0" x2="1" y1="0" y2=".2"><stop stop-color="#16102c"/><stop offset=".25" stop-color="#2e2051"/><stop offset=".68" stop-color="#21173e"/><stop offset="1" stop-color="#100c26"/></linearGradient>
 <linearGradient id="band" x1="0" x2="1"><stop stop-color="#86104e"/><stop offset=".4" stop-color="#ed3b83"/><stop offset="1" stop-color="#9c185c"/></linearGradient>
-<linearGradient id="fur" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fffdfb"/><stop offset=".7" stop-color="#e8e2f5"/><stop offset="1" stop-color="#c6bde2"/></linearGradient>
+<!-- Warm key light from the upper left, violet bounce from the hat. -->
+<radialGradient id="fur" cx=".35" cy=".31" r=".7">
+  <stop stop-color="#f8e6d9"/><stop offset=".48" stop-color="#ead6d7"/>
+  <stop offset=".84" stop-color="#c5aed2"/><stop offset="1" stop-color="#a28bbf"/>
+</radialGradient>
+<linearGradient id="ear-fur" x2=".86" y2=".38">
+  <stop stop-color="#ffe7cd"/><stop offset=".25" stop-color="#f2dcdc"/>
+  <stop offset=".78" stop-color="#cbb4d3"/><stop offset="1" stop-color="#a489b9"/>
+</linearGradient>
+<linearGradient id="velvet" x2=".3" y2="1">
+  <stop stop-color="#a94b7b"/><stop offset=".32" stop-color="#df7596"/>
+  <stop offset=".74" stop-color="#f4a8ac"/><stop offset="1" stop-color="#b46592"/>
+</linearGradient>
+<linearGradient id="body-fur" x2="0" y2="1">
+  <stop stop-color="#85679e"/><stop offset=".29" stop-color="#b79ac2"/>
+  <stop offset=".45" stop-color="#d5bfd7"/><stop offset=".7" stop-color="#9477b0"/>
+</linearGradient>
+<linearGradient id="muzzle-fur" x2="0" y2="1">
+  <stop stop-color="#fff0d9"/><stop offset="1" stop-color="#eed5d2"/>
+</linearGradient>
+<linearGradient id="iris" x2="0" y2="1">
+  <stop stop-color="#160f2e"/><stop offset=".66" stop-color="#392359"/><stop offset="1" stop-color="#a268ae"/>
+</linearGradient>
+<radialGradient id="blush">
+  <stop stop-color="#ff93ac"/><stop offset="1" stop-color="#ff9abe" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="eye-shadow">
+  <stop offset=".45" stop-color="#6f3a68" stop-opacity=".54"/>
+  <stop offset="1" stop-color="#854769" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="eye-white" x2="0" y2="1">
+  <stop stop-color="#ac8eae"/><stop offset=".5" stop-color="#f6dedc"/><stop offset="1" stop-color="#fff3df"/>
+</linearGradient>
+<linearGradient id="lid-shade" x2="0" y2="1">
+  <stop stop-color="#29152f" stop-opacity=".6"/><stop offset=".48" stop-color="#321c40" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="eye-openings">
+  <ellipse cx="277" cy="243" rx="10" ry="11.5"/>
+  <ellipse cx="323" cy="243" rx="10" ry="11.5"/>
+</clipPath>
+<g id="iris-art">
+  <ellipse rx="8.6" ry="10.4" fill="url(#iris)" stroke="#321f48" stroke-width=".8"/>
+  <ellipse cy="-1" rx="5.6" ry="7" fill="#190f2d"/>
+  <path d="M-5 5Q0 10 5 5Q1 13 -5 5" fill="#e1a3e4" opacity=".8"/>
+  <circle cx="3.5" cy="3" r="1.45" fill="#ffefea"/>
+</g>
+<g id="eye-lid">
+  <ellipse rx="10" ry="11.5" fill="url(#lid-shade)"/>
+  <path d="M-10 0C-10 -15 10 -15 10 0" fill="none" stroke="#432640" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="-3.1" cy="-4" r="2.85" fill="#fffdf7"/>
+  <circle cx=".8" cy="-6.1" r="1" fill="#fffdf7"/>
+</g>
+<g id="paw">
+  <ellipse cy="2" rx="14" ry="12" fill="#663263" opacity=".27"/>
+  <ellipse rx="14" ry="12" fill="url(#fur)" stroke="#896894" stroke-width=".8"/>
+  <path d="M-10 -5Q-7 -10 -2 -9" fill="none" stroke="#fff1d9" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M-5 10q-2 -3 0 -6m7 7q-2 -4 0 -6" fill="none" stroke="#90729f" stroke-width="1.2" stroke-linecap="round"/>
+</g>
 <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#f2e3cd"/></linearGradient>
 <clipPath id="rabbit-clip"><rect x="0" y="-200" width="600" height="530"/><ellipse cx="300" cy="327" rx="112" ry="17"/></clipPath>
-<linearGradient id="brass"><stop offset="0" stop-color="#70505e"/><stop offset="0.24" stop-color="#da9a72"/><stop offset="0.48" stop-color="#ffe5ab"/><stop offset="0.72" stop-color="#b2958e"/><stop offset="1" stop-color="#476887"/></linearGradient><linearGradient id="dais"><stop offset="0" stop-color="#17182d"/><stop offset="0.38" stop-color="#47334e"/><stop offset="0.65" stop-color="#302d46"/><stop offset="1" stop-color="#0e1b31"/></linearGradient><radialGradient id="sky"><stop stop-color="#44416e"/><stop offset=".46" stop-color="#23263f"/><stop offset="1" stop-color="#090e1e"/></radialGradient><radialGradient id="footlight"><stop stop-color="#ddaaa6" stop-opacity=".4"/><stop offset="1" stop-color="#ac8bc0" stop-opacity="0"/></radialGradient><radialGradient id="violet-wash"><stop stop-color="#773263" stop-opacity=".76"/><stop offset="1" stop-color="#541d55" stop-opacity="0"/></radialGradient>
+<linearGradient id="brass"><stop offset="0" stop-color="#70505e"/><stop offset="0.24" stop-color="#da9a72"/><stop offset="0.48" stop-color="#ffe5ab"/><stop offset="0.72" stop-color="#b2958e"/><stop offset="1" stop-color="#476887"/></linearGradient><linearGradient id="dais"><stop offset="0" stop-color="#17182d"/><stop offset="0.38" stop-color="#47334e"/><stop offset="0.65" stop-color="#302d46"/><stop offset="1" stop-color="#0e1b31"/></linearGradient><radialGradient id="sky"><stop stop-color="#49366c"/><stop offset=".46" stop-color="#242445"/><stop offset="1" stop-color="#090e1e"/></radialGradient><radialGradient id="footlight"><stop stop-color="#ddaaa6" stop-opacity=".4"/><stop offset="1" stop-color="#ac8bc0" stop-opacity="0"/></radialGradient><radialGradient id="violet-wash"><stop stop-color="#773263" stop-opacity=".76"/><stop offset="1" stop-color="#541d55" stop-opacity="0"/></radialGradient>
 <radialGradient id="teal-wash"><stop stop-color="#196e81" stop-opacity=".62"/><stop offset="1" stop-color="#16677e" stop-opacity="0"/></radialGradient>
 <radialGradient id="oracle-wash"><stop stop-color="#f8b37e" stop-opacity=".7"/><stop offset=".47" stop-color="#b45a73" stop-opacity=".3"/><stop offset="1" stop-color="#7c466e" stop-opacity="0"/></radialGradient>
 <linearGradient id="spotlight" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7dbad" stop-opacity="0"/><stop offset="1" stop-color="#f7bc84" stop-opacity=".17"/></linearGradient>
@@ -292,6 +526,20 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <rect x="-2000" y="-1200" width="4600" height="2500" fill="#090e1e"/><ellipse cx="300" cy="254" rx="790" ry="540" fill="url(#sky)"/>
 <ellipse cx="65" cy="320" rx="410" ry="295" fill="url(#violet-wash)" opacity=".64"/>
 <ellipse cx="552" cy="270" rx="390" ry="269" fill="url(#teal-wash)" opacity=".67"/>
+<!-- Atmospheric ribbons and hanging brass ornaments sit behind the playable stars. -->
+<g class="canopy">
+  <path d="M-850 -425H1420V-80C710 532 420 -128 -50 182S-560 84 -850 200Z" fill="url(#curtain)" opacity=".42"/>
+  <path d="M-850 210C-422 412 -130 42 100 85S726 365 1030 49L1030 -450H-850Z" fill="url(#curtain)" opacity=".34"/>
+  <path d="M-660 312C-353 352 -66 43 114 90S728 375 1020 61" fill="none" stroke="url(#spectrum)" opacity=".32"/>
+  <g opacity=".7">
+    <use href="#pendant" transform="translate(-109 115) scale(1.12)"/>
+    <use href="#pendant" transform="translate(-72 64) scale(.66)"/>
+    <use href="#pendant" transform="translate(705 171) scale(.86)"/>
+    <use href="#pendant" transform="translate(749 90) scale(1.3)"/>
+    <use href="#pendant" transform="translate(93 -34) scale(.7)"/>
+    <use href="#pendant" transform="translate(506 11) scale(.85)"/>
+  </g>
+</g>
 <g class="oracle-light">
   <ellipse cx="300" cy="267" rx="322" ry="288" fill="url(#oracle-wash)"/>
   <path d="M259 -190h82l154 644H105z" fill="url(#spotlight)"/>
@@ -302,7 +550,26 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <g stroke="#cba586" opacity=".5"><path d="M300 -9v8" transform="rotate(0 300 257)"/><path d="M300 -9v3" transform="rotate(3 300 257)"/><path d="M300 -9v3" transform="rotate(6 300 257)"/><path d="M300 -9v3" transform="rotate(9 300 257)"/><path d="M300 -9v3" transform="rotate(12 300 257)"/><path d="M300 -9v8" transform="rotate(15 300 257)"/><path d="M300 -9v3" transform="rotate(18 300 257)"/><path d="M300 -9v3" transform="rotate(21 300 257)"/><path d="M300 -9v3" transform="rotate(24 300 257)"/><path d="M300 -9v3" transform="rotate(27 300 257)"/><path d="M300 -9v8" transform="rotate(30 300 257)"/><path d="M300 -9v3" transform="rotate(33 300 257)"/><path d="M300 -9v3" transform="rotate(36 300 257)"/><path d="M300 -9v3" transform="rotate(39 300 257)"/><path d="M300 -9v3" transform="rotate(42 300 257)"/><path d="M300 -9v8" transform="rotate(45 300 257)"/><path d="M300 -9v3" transform="rotate(48 300 257)"/><path d="M300 -9v3" transform="rotate(51 300 257)"/><path d="M300 -9v3" transform="rotate(54 300 257)"/><path d="M300 -9v3" transform="rotate(57 300 257)"/><path d="M300 -9v8" transform="rotate(60 300 257)"/><path d="M300 -9v3" transform="rotate(63 300 257)"/><path d="M300 -9v3" transform="rotate(66 300 257)"/><path d="M300 -9v3" transform="rotate(69 300 257)"/><path d="M300 -9v3" transform="rotate(72 300 257)"/><path d="M300 -9v8" transform="rotate(75 300 257)"/><path d="M300 -9v3" transform="rotate(78 300 257)"/><path d="M300 -9v3" transform="rotate(81 300 257)"/><path d="M300 -9v3" transform="rotate(84 300 257)"/><path d="M300 -9v3" transform="rotate(87 300 257)"/><path d="M300 -9v8" transform="rotate(90 300 257)"/><path d="M300 -9v3" transform="rotate(93 300 257)"/><path d="M300 -9v3" transform="rotate(96 300 257)"/><path d="M300 -9v3" transform="rotate(99 300 257)"/><path d="M300 -9v3" transform="rotate(102 300 257)"/><path d="M300 -9v8" transform="rotate(105 300 257)"/><path d="M300 -9v3" transform="rotate(108 300 257)"/><path d="M300 -9v3" transform="rotate(111 300 257)"/><path d="M300 -9v3" transform="rotate(114 300 257)"/><path d="M300 -9v3" transform="rotate(117 300 257)"/><path d="M300 -9v8" transform="rotate(120 300 257)"/><path d="M300 -9v3" transform="rotate(123 300 257)"/><path d="M300 -9v3" transform="rotate(126 300 257)"/><path d="M300 -9v3" transform="rotate(129 300 257)"/><path d="M300 -9v3" transform="rotate(132 300 257)"/><path d="M300 -9v8" transform="rotate(135 300 257)"/><path d="M300 -9v3" transform="rotate(138 300 257)"/><path d="M300 -9v3" transform="rotate(141 300 257)"/><path d="M300 -9v3" transform="rotate(144 300 257)"/><path d="M300 -9v3" transform="rotate(147 300 257)"/><path d="M300 -9v8" transform="rotate(150 300 257)"/><path d="M300 -9v3" transform="rotate(153 300 257)"/><path d="M300 -9v3" transform="rotate(156 300 257)"/><path d="M300 -9v3" transform="rotate(159 300 257)"/><path d="M300 -9v3" transform="rotate(162 300 257)"/><path d="M300 -9v8" transform="rotate(165 300 257)"/><path d="M300 -9v3" transform="rotate(168 300 257)"/><path d="M300 -9v3" transform="rotate(171 300 257)"/><path d="M300 -9v3" transform="rotate(174 300 257)"/><path d="M300 -9v3" transform="rotate(177 300 257)"/><path d="M300 -9v8" transform="rotate(180 300 257)"/><path d="M300 -9v3" transform="rotate(183 300 257)"/><path d="M300 -9v3" transform="rotate(186 300 257)"/><path d="M300 -9v3" transform="rotate(189 300 257)"/><path d="M300 -9v3" transform="rotate(192 300 257)"/><path d="M300 -9v8" transform="rotate(195 300 257)"/><path d="M300 -9v3" transform="rotate(198 300 257)"/><path d="M300 -9v3" transform="rotate(201 300 257)"/><path d="M300 -9v3" transform="rotate(204 300 257)"/><path d="M300 -9v3" transform="rotate(207 300 257)"/><path d="M300 -9v8" transform="rotate(210 300 257)"/><path d="M300 -9v3" transform="rotate(213 300 257)"/><path d="M300 -9v3" transform="rotate(216 300 257)"/><path d="M300 -9v3" transform="rotate(219 300 257)"/><path d="M300 -9v3" transform="rotate(222 300 257)"/><path d="M300 -9v8" transform="rotate(225 300 257)"/><path d="M300 -9v3" transform="rotate(228 300 257)"/><path d="M300 -9v3" transform="rotate(231 300 257)"/><path d="M300 -9v3" transform="rotate(234 300 257)"/><path d="M300 -9v3" transform="rotate(237 300 257)"/><path d="M300 -9v8" transform="rotate(240 300 257)"/><path d="M300 -9v3" transform="rotate(243 300 257)"/><path d="M300 -9v3" transform="rotate(246 300 257)"/><path d="M300 -9v3" transform="rotate(249 300 257)"/><path d="M300 -9v3" transform="rotate(252 300 257)"/><path d="M300 -9v8" transform="rotate(255 300 257)"/><path d="M300 -9v3" transform="rotate(258 300 257)"/><path d="M300 -9v3" transform="rotate(261 300 257)"/><path d="M300 -9v3" transform="rotate(264 300 257)"/><path d="M300 -9v3" transform="rotate(267 300 257)"/><path d="M300 -9v8" transform="rotate(270 300 257)"/><path d="M300 -9v3" transform="rotate(273 300 257)"/><path d="M300 -9v3" transform="rotate(276 300 257)"/><path d="M300 -9v3" transform="rotate(279 300 257)"/><path d="M300 -9v3" transform="rotate(282 300 257)"/><path d="M300 -9v8" transform="rotate(285 300 257)"/><path d="M300 -9v3" transform="rotate(288 300 257)"/><path d="M300 -9v3" transform="rotate(291 300 257)"/><path d="M300 -9v3" transform="rotate(294 300 257)"/><path d="M300 -9v3" transform="rotate(297 300 257)"/><path d="M300 -9v8" transform="rotate(300 300 257)"/><path d="M300 -9v3" transform="rotate(303 300 257)"/><path d="M300 -9v3" transform="rotate(306 300 257)"/><path d="M300 -9v3" transform="rotate(309 300 257)"/><path d="M300 -9v3" transform="rotate(312 300 257)"/><path d="M300 -9v8" transform="rotate(315 300 257)"/><path d="M300 -9v3" transform="rotate(318 300 257)"/><path d="M300 -9v3" transform="rotate(321 300 257)"/><path d="M300 -9v3" transform="rotate(324 300 257)"/><path d="M300 -9v3" transform="rotate(327 300 257)"/><path d="M300 -9v8" transform="rotate(330 300 257)"/><path d="M300 -9v3" transform="rotate(333 300 257)"/><path d="M300 -9v3" transform="rotate(336 300 257)"/><path d="M300 -9v3" transform="rotate(339 300 257)"/><path d="M300 -9v3" transform="rotate(342 300 257)"/><path d="M300 -9v8" transform="rotate(345 300 257)"/><path d="M300 -9v3" transform="rotate(348 300 257)"/><path d="M300 -9v3" transform="rotate(351 300 257)"/><path d="M300 -9v3" transform="rotate(354 300 257)"/><path d="M300 -9v3" transform="rotate(357 300 257)"/></g>
 <g fill="none" stroke="#afa4af" opacity=".4" stroke-width=".8"><path d="M-225 158l62 -44 43 26 39 -62 62 22M598 145l54 -43 64 16 31 -48 60 17"/></g>
 <g class="celestial-light" fill="none" stroke="#f4c590"><circle cx="300" cy="257" r="245" stroke-width=".8" stroke-dasharray="2 13"/></g>
+<g transform="translate(300 230)">
+  <g class="star-dial">
+    <circle r="219" fill="url(#portal)" opacity=".52"/>
+    <g fill="none" stroke="url(#spectrum)">
+      <circle r="192" stroke-width="1.4"/>
+      <circle r="181" stroke-width="7" stroke-dasharray="1 9.53" opacity=".66"/>
+      <circle r="203" stroke-width=".8" stroke-dasharray="65 14.72"/>
+    </g>
+    <use href="#dial-quarter"/><use href="#dial-quarter" transform="rotate(90)"/>
+    <use href="#dial-quarter" transform="rotate(180)"/><use href="#dial-quarter" transform="rotate(270)"/>
+  </g>
+</g>
 <path d="M-1800 454Q300 412 2400 454V1100H-1800Z" fill="#101426"/>
+<path d="M-560 448Q300 424 1160 448" fill="none" stroke="url(#spectrum)" opacity=".55"/>
+<path d="M160 465H440L610 760H-10Z" fill="url(#reflection)"/>
+<g fill="none" stroke="url(#spectrum)">
+  <ellipse cx="300" cy="465" rx="340" ry="62" opacity=".6"/>
+  <ellipse cx="300" cy="465" rx="354" ry="68" opacity=".46" stroke-dasharray="2 6" stroke-width="2"/>
+  <ellipse cx="300" cy="465" rx="500" ry="109" opacity=".22"/>
+</g>
 <ellipse cx="300" cy="515" rx="490" ry="85" fill="url(#footlight)"/>
 <g fill="none" stroke="#8c799e" stroke-width=".7" opacity=".25"><path d="M-700 780L244 438M-280 800L270 438M880 800L330 438M1300 780L356 438"/><path d="M-1600 564Q300 515 2200 564M-1600 652Q300 584 2200 652"/></g>
 <path d="M78 464a222 32 0 0 0 444 0v9a222 35 0 0 1 -444 0z" fill="url(#dais)"/><ellipse cx="300" cy="464" rx="222" ry="32" fill="#28273c" stroke="url(#brass)" stroke-width="1.2"/><ellipse cx="300" cy="464" rx="210" ry="27" fill="url(#footlight)" stroke="#bca294" stroke-opacity=".46" stroke-width=".65"/><ellipse cx="300" cy="461" rx="114" ry="13" fill="#0c1022" opacity=".65"/>
@@ -311,18 +578,101 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   <path d="M389 492C444 488 500 481 513 468" stroke="#76e2de" stroke-width="1.5"/>
   <path d="M217 492q83 5 166 0" stroke="#f4c38b" stroke-width="1.1"/>
 </g>
+<ellipse cx="300" cy="450" rx="162" ry="19" fill="#06091b" opacity=".55"/>
+<ellipse cx="300" cy="314" rx="190" ry="143" fill="url(#oracle-wash)" opacity=".55"/>
+<g class="twinkles">
+  <use id="glimmer" href="#jewel" transform="translate(189 271)"/>
+  <use href="#glimmer" x="226" y="-35"/>
+  <use href="#glimmer" transform="translate(303 151) scale(.5)"/>
+  <use href="#glimmer" transform="translate(93 63) scale(.6)"/>
+</g>
 <!-- Back rim sits behind the rabbit. -->
 <g class="hat-layer">
-<ellipse cx="300" cy="330" rx="147" ry="34" fill="#110b27"/><ellipse cx="300" cy="327" rx="126" ry="23" fill="#080719"/><ellipse cx="300" cy="327" rx="112" ry="17" fill="#1e1037"/></g>
-<g clip-path="url(#rabbit-clip)"><g id="rabbit"><g class="rabbit-body">
-<g class="ear-tilt"><g id="ear-left-lean" class="ear-lean"><g class="ear"><path d="M249 236C229 207 218 150 229 125C239 102 258 115 267 137C278 164 280 205 279 237Z" fill="url(#fur)"/><path d="M249 218C238 190 234 155 239 141C243 131 250 137 255 149C264 171 266 195 266 219Z" fill="#efa5c6"/></g></g></g>
-<g class="ear-tilt"><g id="ear-right-lean" class="ear-lean"><g class="ear right"><path d="M316 237C315 207 319 159 330 136C341 112 361 108 367 129C374 154 357 208 340 238Z" fill="url(#fur)"/><path d="M328 219C330 192 335 159 342 145C348 133 356 134 356 146C356 166 345 198 338 220Z" fill="#efa5c6"/></g></g></g>
-<ellipse cx="300" cy="308" rx="63" ry="64" fill="url(#fur)"/><ellipse cx="300" cy="252" rx="52" ry="43" fill="url(#fur)"/><ellipse cx="266" cy="265" rx="12" ry="6" fill="#f0b2d1" opacity=".5"/><ellipse cx="334" cy="265" rx="12" ry="6" fill="#f0b2d1" opacity=".5"/><g fill="#fffafa"><ellipse cx="291" cy="268" rx="11" ry="8"/><ellipse cx="309" cy="268" rx="11" ry="8"/></g><g stroke="#96788f" fill="none" stroke-width="1.2" stroke-linecap="round"><path d="M273 237q5 -5 10 -3M318 234q5 -2 9 2M273 268l-21 -4m19 7 -16 3m73 -6 21 -4m-19 7 16 3"/></g><g class="rabbit-eyelid" style="transform-origin:281px 249px"><g id="pupil-left"><ellipse cx="281" cy="249" rx="5.4" ry="7" fill="#332447"/><circle cx="282" cy="247" r="1.5" fill="white"/></g></g><g id="pupil-right"><ellipse cx="319" cy="249" rx="5.4" ry="7" fill="#332447"/><circle cx="320" cy="247" r="1.5" fill="white"/></g><path d="M295 263Q300 258 305 263Q304 268 300 269Q296 268 295 263" fill="#db85ad"/><path d="M300 269Q300 275 294 275M300 269Q300 275 306 275" fill="none" stroke="#9b789b" stroke-width="1.3" stroke-linecap="round"/>
+<ellipse cx="300" cy="330" rx="147" ry="34" fill="#110b27"/><ellipse cx="300" cy="327" rx="126" ry="23" fill="#080719"/><ellipse cx="300" cy="327" rx="112" ry="17" fill="#1e1037"/>
+  <g class="hat-glow">
+    <ellipse cx="300" cy="326" rx="123" ry="20" fill="url(#portal)"/>
+    <ellipse cx="300" cy="303" rx="155" ry="113" fill="url(#portal)" opacity=".48"/>
+    <ellipse cx="300" cy="326" rx="132" ry="25" fill="none" stroke="url(#spectrum)" stroke-width="2"/>
+  </g>
 </g>
-<g transform="translate(300 303) scale(.8) translate(-300 -322)"><g class="card"><rect id="card-shadow" x="238" y="283" width="124" height="77" rx="7" fill="#241638" opacity=".2" transform="translate(0 4)"/><rect id="card-paper" x="238" y="283" width="124" height="77" rx="7" fill="url(#paper)"/><rect id="card-border" x="242" y="287" width="116" height="69" rx="5" fill="none" stroke="#bb8f68" stroke-opacity=".55" stroke-width=".65"/>
-<path d="M248 291h35m34 0h35M297 291l3 -2 3 2 -3 2z" fill="none" stroke="#b48b64" stroke-width=".7"/><text id="card-label" x="300" y="307" text-anchor="middle" fill="#705063" font-family="Rubik, sans-serif" font-size="8.5" font-weight="600" letter-spacing=".65">ОЦЕНКА КОМАНДЫ</text><text id="card-value" x="300" y="339" text-anchor="middle" fill="#302043" font-family="Rubik, sans-serif" font-size="34" font-weight="700">5</text><rect id="card-track" x="250" y="349" width="100" height="2" rx="1" fill="#e6d3c8"/><rect id="timer-fill" x="250" y="349" width="100" height="2" rx="1" fill="#9c466c"/></g></g>
-<ellipse id="paw-left" cx="249" cy="311" rx="11" ry="9" fill="#eee9f8"/><ellipse id="paw-right" cx="351" cy="311" rx="11" ry="9" fill="#e1d9ee"/>
+<g clip-path="url(#rabbit-clip)"><g id="rabbit"><g class="breathing">
+<ellipse cx="300" cy="344" rx="70" ry="97" fill="url(#body-fur)"/>
+<ellipse cx="300" cy="361" rx="47" ry="58" fill="url(#fur)"/>
+<g fill="url(#fur)" stroke="#9e7ea7" stroke-width="1">
+  <ellipse cx="246" cy="321" rx="19" ry="27" transform="rotate(18 246 321)"/>
+  <ellipse cx="354" cy="321" rx="19" ry="27" transform="rotate(-18 354 321)"/>
+</g>
+<path d="M300 288Q253 261 263 290Q254 317 300 296Q346 317 337 290Q347 261 300 288" fill="url(#band)" stroke="#982564"/>
+<circle cx="300" cy="289" r="8" fill="url(#brass)"/>
+<g id="head-turn">
+<g class="rabbit-body">
+<g class="ear-tilt"><g id="ear-left-lean" class="ear-lean"><g class="ear"><path d="M249 236C229 207 218 150 229 125C239 102 258 115 267 137C278 164 280 205 279 237Z" fill="url(#ear-fur)" stroke="#6b4d83" stroke-width="1.6"/><path d="M249 218C238 190 234 155 239 141C243 131 250 137 255 149C264 171 266 195 266 219Z" fill="url(#velvet)"/>
+  <path d="M240 163Q236 124 249 140" fill="none" stroke="#b75d81" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M230 156Q227 115 244 117" fill="none" stroke="#fff0d5" stroke-width="3" stroke-linecap="round"/>
+</g></g></g>
+<g class="ear-tilt"><g id="ear-right-lean" class="ear-lean"><g class="ear right"><path d="M316 237C315 207 319 159 330 136C341 112 361 108 367 129C374 154 357 208 340 238Z" fill="url(#ear-fur)" stroke="#6b4d83" stroke-width="1.6"/><path d="M328 219C330 192 335 159 342 145C348 133 356 134 356 146C356 166 345 198 338 220Z" fill="url(#velvet)"/>
+  <path d="M336 171Q344 130 353 139" fill="none" stroke="#b75d81" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M325 164Q335 118 352 119" fill="none" stroke="#fff0d5" stroke-width="3" stroke-linecap="round"/>
+</g></g></g>
+<path d="M242 246C246 219 263 203 286 201Q282 194 274 194Q288 187 299 197Q304 186 318 190Q311 194 311 201C336 202 354 221 358 246C369 281 333 289 300 289S231 281 242 246Z" fill="url(#fur)" stroke="#715382" stroke-width="1.5"/>
+<path d="M242 246C237 273 279 284 309 281Q354 278 353 246Q351 219 325 204C343 210 355 227 358 246C369 281 333 289 300 289S231 281 242 246Z" fill="#745899" opacity=".29"/>
+<path d="M246 244Q252 212 285 204Q259 213 254 234Z" fill="#fff0d6" opacity=".8"/>
+<path d="M279 194Q288 191 297 199Q289 196 285 198Z" fill="#fff1db"/>
+<path d="M348 229Q373 273 326 282Q365 270 348 229" fill="#b5ecff" opacity=".68"/>
+<g id="face-features">
+<ellipse cx="261" cy="258" rx="18" ry="10" fill="url(#blush)"/>
+<ellipse cx="339" cy="258" rx="18" ry="10" fill="url(#blush)"/>
+<path d="M254 255l-2 4m7 -4 -2 4m86 -4 -2 4m7 -4 -2 4" stroke="#fff4e8" stroke-linecap="round"/>
+<g fill="none" stroke="#79577e" stroke-linecap="round">
+  <path d="M268 227q6 -6 13 -4M319 223q7 -2 13 4" stroke-width="2.4"/>
+  <path d="M257 264q-15 -4 -28 0m28 4 -22 5m108 -9q15 -4 28 0m-28 4 22 5" stroke-width="1.3"/>
+</g>
+<g fill="url(#eye-shadow)">
+  <ellipse cx="277" cy="241" rx="15" ry="16"/>
+  <ellipse cx="323" cy="241" rx="15" ry="16"/>
+</g>
+<path class="sneeze-eyes" d="M268 237l16 7 -16 5m64 -12 -16 7 16 5" fill="none" stroke="#432640" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="happy-eyes">
+  <path d="M267 246Q277 233 287 245M313 245Q323 233 333 246" fill="none" stroke="#432640" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="263" cy="256" rx="19" ry="12" fill="url(#blush)"/>
+  <ellipse cx="337" cy="256" rx="19" ry="12" fill="url(#blush)"/>
+</g>
+<g class="rabbit-eyelid">
+  <g clip-path="url(#eye-openings)">
+    <rect x="266" y="231" width="68" height="24" fill="url(#eye-white)"/>
+    <g id="pupils">
+      <use href="#iris-art" x="277.5" y="243"/>
+      <use href="#iris-art" x="322.5" y="243"/>
+    </g>
+  </g>
+  <use href="#eye-lid" x="277" y="243"/>
+  <use href="#eye-lid" x="323" y="243"/>
+</g>
+<g class="muzzle">
+  <path d="M292 263Q300 286 308 263" fill="#77375f"/>
+  <path d="M296 270Q300 267 304 270Q300 277 296 270" fill="#ff94b5"/>
+  <path d="M279 258Q278 273 295 269H305Q322 273 321 258Z" fill="#89577d" opacity=".36"/>
+  <g fill="url(#muzzle-fur)"><ellipse cx="291" cy="259" rx="12" ry="9"/><ellipse cx="309" cy="259" rx="12" ry="9"/></g>
+  <path d="M300 260Q298 270 289 267M300 260Q302 270 311 267" fill="none" stroke="#965881" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M294 255C294 251 306 251 306 255Q300 265 294 255" fill="#e26a94"/>
+  <ellipse cx="298" cy="254" rx="2" ry="1" fill="#ffdeec"/>
+</g>
+</g>
 </g></g>
+<g class="presentation">
+<g transform="translate(300 328) scale(.9) translate(-300 -322)"><g class="card"><rect id="card-shadow" x="238" y="283" width="124" height="77" rx="7" fill="#241638" opacity=".2" transform="translate(0 4)"/><rect id="card-paper" x="238" y="283" width="124" height="77" rx="7" fill="url(#paper)"/><rect id="card-border" x="242" y="287" width="116" height="69" rx="5" fill="none" stroke="#bb8f68" stroke-opacity=".55" stroke-width=".65"/>
+<path d="M248 291h35m34 0h35M297 291l3 -2 3 2 -3 2z" fill="none" stroke="#b48b64" stroke-width=".7"/><text id="card-label" x="300" y="307" text-anchor="middle" fill="#705063" font-family="Rubik, sans-serif" font-size="8.5" font-weight="600" letter-spacing=".65">ОЦЕНКА КОМАНДЫ</text><text id="card-value" x="300" y="339" text-anchor="middle" fill="#302043" font-family="Rubik, sans-serif" font-size="34" font-weight="700">5</text><rect id="card-track" x="250" y="349" width="100" height="2" rx="1" fill="#e6d3c8"/><rect id="timer-fill" x="250" y="349" width="100" height="2" rx="1" fill="#9c466c"/></g></g>
+<use href="#paw" id="paw-left" class="paw" style="--hug:3px" x="244" y="328"/>
+<use href="#paw" id="paw-right" class="paw" style="--hug:-3px" x="356" y="328"/>
+</g>
+</g>
+<g class="affection" fill="#ff86b1" stroke="#ffe0cc" stroke-width="1">
+  <defs><path id="heart-shape" d="M0 9C-24 -6 -6 -16 0 -7C6 -16 24 -6 0 9Z"/></defs>
+  <use class="heart" href="#heart-shape" x="226" y="155"/>
+  <use class="heart" href="#heart-shape" x="368" y="146"/>
+</g>
+</g></g>
+<ellipse pointer-events="none" cx="300" cy="332" rx="110" ry="36" fill="url(#portal)" opacity=".34"/>
 <!-- Front of the hat hides the lower half of the rabbit. -->
 <g class="hat-layer">
 <path d="M188 330Q195 342 300 343Q405 342 412 330L401 435Q398 458 300 460Q202 458 199 435Z" fill="url(#hat)"/><path d="M192 357Q300 375 408 357L405 391Q300 410 195 391Z" fill="url(#band)"/><path d="M194 359Q300 377 407 359" fill="none" stroke="#ff9bcf" stroke-opacity=".5" stroke-width="2"/><path d="M197 391Q300 408 404 391" fill="none" stroke="#6e104a" stroke-opacity=".7" stroke-width="2"/><path d="M202 335Q207 339 214 340L219 437Q213 435 208 432Z" fill="#9c5eb7" opacity=".16"/><path d="M385 339Q392 337 400 334L392 433Q387 435 381 436Z" fill="#59d6ff" opacity=".1"/><path d="M153 329C162 348 220 355 300 355S438 348 447 329C447 349 388 365 300 365S153 349 153 329Z" fill="#121027"/>
@@ -330,6 +680,15 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <path d="M366 356Q425 352 443 337" fill="none" stroke="#73dcff" stroke-width="2" opacity=".58"/>
 <path d="M203 435Q204 451 235 453M365 453Q394 450 397 435" fill="none" stroke="#b877d8" stroke-opacity=".22" stroke-width="1.5"/>
 <path d="M253 365Q300 371 347 365" fill="none" stroke="#ffb5d7" stroke-width="1" opacity=".3"/>
+<path d="M203 431Q300 467 397 431M210 438Q300 468 390 438" fill="none" stroke="url(#spectrum)" opacity=".62"/>
+<g transform="translate(300 383)">
+  <path d="M-102 -21Q0 -5 102 -21M-101 5Q0 21 101 5" stroke="url(#brass)" fill="none"/>
+  <circle r="21" fill="#261638" stroke="url(#brass)" stroke-width="3"/>
+  <circle r="16" stroke="#ffd99d" fill="none" stroke-dasharray="1 3"/>
+  <path d="M0 -15L4 -4 13 0 4 4 0 15 -4 4 -13 0 -4 -4Z" fill="#ffda91"/>
+  <path d="M0 -6L3 0 0 6 -3 0Z" fill="#b53a75"/>
+  <circle class="gem-light" r="52" fill="url(#portal)"/>
+</g>
 </g>
 <g fill="#ffd36b" opacity=".65"><path d="M108 263l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M477 250l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><circle cx="145" cy="189" r="1.5"/><circle cx="449" cy="150" r="1.5"/><circle cx="83" cy="356" r="1"/><circle cx="512" cy="365" r="1"/></g>
 </svg>
@@ -337,10 +696,13 @@ textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 </main>
 <canvas id="magic-canvas" aria-hidden="true"></canvas>
 <dialog id="start-dialog" aria-labelledby="start-title">
-  <h1 id="start-title">Нажми, чтобы начать</h1>
-  <button id="start-button" class="share-button" type="button" autofocus>Начать</button>
+  <div class="intro-title">
+    <span>✦ Покер планирования ✦</span>
+    <h1 id="start-title">Magic Hat</h1>
+  </div>
+  <button id="start-button" type="button" autofocus>Начать <span aria-hidden="true">→</span></button>
 </dialog>
-<div class="brand"><button id="help-button" class="icon-button" type="button" aria-label="О Magic Hat" aria-haspopup="dialog" aria-controls="help-dialog" aria-expanded="false">?</button><button type="button" class="icon-button" id="rhythm-button" aria-haspopup="dialog" aria-controls="rhythm-dialog" title="Музыкальный режим"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17V6l10-2v11M9 9l10-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="16" cy="16" rx="3" ry="2"/></svg><span>Попробуй музыку</span></button><div class="brand-name">MAGIC HAT</div></div>
+<div class="brand"><button id="help-button" class="icon-button" type="button" aria-label="О Magic Hat" aria-haspopup="dialog" aria-controls="help-dialog" aria-expanded="false">?</button><button type="button" class="icon-button" id="rhythm-button" aria-label="Попробуй музыку" aria-haspopup="dialog" aria-controls="rhythm-dialog" title="Музыкальный режим"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17V6l10-2v11M9 9l10-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="16" cy="16" rx="3" ry="2"/></svg><span>Попробуй музыку</span></button><div class="brand-name">MAGIC HAT</div></div>
 <dialog id="help-dialog" aria-labelledby="help-title">
   <form method="dialog">
     <div class="help-head"><h2 id="help-title">Что такое Magic Hat?</h2><button class="icon-button" type="submit" aria-label="Закрыть подсказку">×</button></div>
@@ -581,6 +943,31 @@ function sound(kind,index=0) {
     const hz = [523.25,587.33,659.25,783.99,880][index];
     tone(hz,hz,.31,.25,'triangle'); tone(hz*2,hz*2,.17,.09,'sine',.018);
   }
+  if (kind==='ear-flick') {
+    // A springy upward squeak and a softer rebound on the second flick.
+    const pitch=index<0?392:494;
+    tone(pitch*.72,pitch*1.72,.13,.13);
+    tone(pitch*1.45,pitch*3.44,.09,.024,'triangle');
+    tone(pitch*1.5,pitch*.88,.16,.085,'sine',.19);
+  }
+  if (kind==='inhale') {
+    noise(.34,540,1490,.32,0,true);
+    tone(370,590,.25,.085,'sine',.04);
+  }
+  if (kind==='sneeze') {
+    noise(.17,5300,1450,.85);
+    noise(.32,2400,680,.52,.06);
+    tone(920,330,.24,.21,'triangle',.035);
+    tone(460,195,.29,.16,'sine',.055);
+    tone(1318,1318,.26,.055,'sine',.22);
+  }
+  if (kind==='content') {
+    // Two soft, rounded chirps with a quieter octave above.
+    tone(392,523,.17,.105);
+    tone(784,1046,.13,.025);
+    tone(659,587,.31,.095,'sine',.14);
+    tone(1318,1174,.22,.018,'sine',.14);
+  }
   if (kind==='jingle') tone(1640,1120,.105,.0085,'sine');
   if (kind==='fizzle') { noise(.3,2200,350,.22); tone(420,130,.29,.12,'triangle'); }
   if (kind==='charge') { noise(.68,170,1700,.7,0,true); tone(110,460,.67,.13); }
@@ -600,7 +987,7 @@ function sound(kind,index=0) {
 const stage = byId('stage'), scene = byId('scene'), canvas = byId('magic-canvas');
 const ctx = canvas.getContext('2d');
 const rabbit = byId('rabbit'), leftEar = byId('ear-left-lean'), rightEar = byId('ear-right-lean');
-const leftPupil = byId('pupil-left'), rightPupil = byId('pupil-right');
+const head = byId('head-turn'), skull = head.querySelector('.rabbit-body'), face = byId('face-features'), pupils = byId('pupils');
 const card = byId('card-value'), caption = byId('card-label'), timer = byId('timer-fill');
 const cardShadow=byId('card-shadow'), cardPaper=byId('card-paper'),cardBorder=byId('card-border'),cardTrack=byId('card-track');
 const measure=document.createElement('canvas').getContext('2d');
@@ -670,15 +1057,15 @@ const glints=['#ffce87','#7ceef5','#ffa1dc','#b5a0ff'].map(color=>{
   brush.fillStyle='#fffbec';brush.fillRect(46,45,4,6);
   return tile;
 });
-function emitGlint(px,py,dx,dy,lifetime,radius,color) {
+function emitGlint(px,py,dx,dy,lifetime,radius,color,isStar=false) {
   if(particles>=capacity) return;
   const i=particles++;
   x[i]=px;y[i]=py;vx[i]=dx;vy[i]=dy;maxLife[i]=life[i]=lifetime;
-  size[i]=radius;kind[i]=5;hue[i]=color;spin[i]=random(-3,3);
+  size[i]=radius;kind[i]=isStar?6:5;hue[i]=color;spin[i]=random(-3,3);
 }
 let particles = 0;
 function emit(px,py,count,type=-1,spread=1) {
-  if(reduced.matches) count = Math.ceil(count*.15);
+  if(reduced.matches) return;
   for(let n=0;n<count&&particles<capacity;n++) {
     const i = particles++, angle=random(0,Math.PI*2), speed=random(18,170)*spread;
     x[i]=px; y[i]=py; vx[i]=Math.cos(angle)*speed; vy[i]=Math.sin(angle)*speed;
@@ -695,7 +1082,7 @@ function drawParticles(dt) {
       for(let f=0;f<fields.length;f++) fields[f][i]=fields[f][particles];
       continue;
     }
-    x[i]+=vx[i]*dt; y[i]+=vy[i]*dt; vy[i]+=(kind[i]===4?-35:kind[i]===5?16:95)*dt;
+    x[i]+=vx[i]*dt; y[i]+=vy[i]*dt; vy[i]+=(kind[i]===4?-35:kind[i]===5?16:kind[i]===6?490*scale:95)*dt;
     if(kind[i]===4) {
       const alpha=life[i]/maxLife[i], radius=size[i]*(1.4-alpha*.7);
       ctx.globalAlpha=alpha*.49;
@@ -707,13 +1094,13 @@ function drawParticles(dt) {
     if(kind[i]===4) continue;
     const alpha=life[i]/maxLife[i], radius=size[i]*(.7+alpha*.3);
     ctx.globalAlpha=alpha;
-    if(kind[i]===5) {
+    if(kind[i]===5||kind[i]===6) {
       if(reduced.matches) continue;
       ctx.globalAlpha=Math.min(1,alpha*1.35)*(.76+.24*Math.cos(alpha*18));
       const angle=spin[i]*(1-alpha);
       const cos=Math.cos(angle), sin=Math.sin(angle);
       ctx.translate(x[i],y[i]);ctx.transform(cos,sin,-sin,cos,0,0);
-      ctx.drawImage(glints[hue[i]],-radius/2,-radius/2,radius,radius);
+      ctx.drawImage(kind[i]===6?starsprites[hue[i]]:glints[hue[i]],-radius/2,-radius/2,radius,radius);
       ctx.transform(cos,-sin,sin,cos,0,0);ctx.translate(-x[i],-y[i]);
       continue;
     }
@@ -861,7 +1248,7 @@ function drawSettledRoute(now,opacity) {
   ctx.globalAlpha=1;
 }
 
-let initialized=false, visible=false, touchId=null, hover=false, paintTime=0, lean=0, leanVelocity=0;
+let initialized=false, visible=false, touchId=null, hover=false, paintTime=0;
 const dust=Array.from({length:54},()=>[Math.random(),Math.random(),random(0,tau),random(2,7)]);
 const revolvingMotes=Float32Array.from({length:24},(_,i)=>i*tau/24+random(-.09,.09));
 function onHat(px,py,margin=0) {
@@ -933,6 +1320,10 @@ function idleHint() {
 }
 function setState(next, now, duration=0) {
   state=next; stateSince=now; nextStateAt=duration?now+duration:0;
+  happyUntil=strokeLength=nextChirpAt=0;
+  sneezeAt=lastTickle=tickleDistance=0;
+  rabbit.classList.remove('sneezing');
+  rabbit.style.translate='';
   stage.dataset.state=next;
   resultCaption.hidden=next!=='reveal'||!options.label||options.label===defaults.label;
   rabbit.classList.toggle('dip',next==='charging');
@@ -943,7 +1334,9 @@ function charge(now) {
   if(!started||rhythmMode||state!=='idle') return;
   deadline=0;setHover(false);
   const settling=options.soft&&progress>1&&!reduced.matches;
-  setState('charging',now,settling?1040:700);
+  const duration=settling?1040:700;
+  stage.style.setProperty('--charge-time',duration+'ms');
+  setState('charging',now,duration);
   setHint('Шляпа заряжается…');
   sound('charge');
 }
@@ -980,8 +1373,8 @@ function layoutResult(value) {
   }
   const height=phrase?Math.max(77,42+rows.length*font*1.14):77;
   const left=300-width/2, bottom=283+height;
-  byId('paw-left').setAttribute('cx',300-width*.405);
-  byId('paw-right').setAttribute('cx',300+width*.405);
+  byId('paw-left').setAttribute('x',300-width*.45);
+  byId('paw-right').setAttribute('x',300+width*.45);
   for(const rect of [cardShadow,cardPaper]) {rect.setAttribute('x',left);rect.setAttribute('width',width);rect.setAttribute('height',height);}
   cardBorder.setAttribute('x',left+4);cardBorder.setAttribute('width',width-8);cardBorder.setAttribute('height',height-8);
   cardTimerWidth=width-24;
@@ -1027,7 +1420,7 @@ function drawDove(now) {
   const age=now-stateSince-135;
   if(age<0) return;
   const t=clamp(age/970,0,1),flight=t*t*(2-t),takeoff=Math.min(1,t*5.5);
-  const ax=holeX,ay=originY+268*scale,bx=doveFlight.x*width,by=doveFlight.y*height;
+  const ax=holeX,ay=originY+285*scale,bx=doveFlight.x*width,by=doveFlight.y*height;
   const arch=doveFlight.bend*height,px=mix(ax,bx,flight);
   const py=mix(ay,by,flight)-Math.sin(flight*Math.PI)*arch;
   const dx=bx-ax,dy=by-ay-Math.cos(flight*Math.PI)*Math.PI*arch;
@@ -1057,9 +1450,10 @@ function drawDove(now) {
 }
 function emitHatBurst(returning) {
   const radius=148*scale;
-  const amount=width<580?38:62;
+  const amount=width<580?28:44;
   for(let i=0;i<amount;i++) {
     const turn=i/amount*tau+random(-.08,.08),cos=Math.cos(turn),sin=Math.sin(turn);
+    if(!returning&&sin<0&&Math.abs(cos)<.65) continue;
     const speed=random(34,126)*clamp(scale,.65,1.8);
     emitGlint(holeX+cos*radius*random(.69,1),holeY+sin*radius*.205,
       cos*speed,sin*speed*.22+(returning?random(-42,14):random(-72,-24)),
@@ -1069,7 +1463,7 @@ function emitHatBurst(returning) {
 function emitFinale() {
   if(reduced.matches) return;
   emitHatBurst(false);
-  const amount=width<580?48:76;
+  const amount=width<580?30:48;
   for(let i=0;i<amount;i++) {
     const side=i%2===0?-1:1;
     const angle=random(-1.25,.78), speed=random(40,183);
@@ -1192,16 +1586,34 @@ function drawAtmosphere(now) {
   }
   ctx.globalAlpha=1;
 }
+function positionStar(star,drift,t) {
+  const pull=t*t, bend=Math.sin(t*Math.PI)*.24;
+  const dx=drift?Math.sin(drift*1.24+star.phase)*5:0;
+  const dy=drift?Math.cos(drift*1.17+star.phase)*6:0;
+  star.x=mix(star.bx+dx,holeX,pull)-(star.by-holeY)*bend;
+  star.y=mix(star.by+dy,holeY,pull)+(star.bx-holeX)*bend;
+}
+
+function drawStarTrail(star,drift,t) {
+  // Sample the preceding 140 ms of the same trajectory, independent of frame rate.
+  ctx.beginPath();
+  for(let i=8;i>=0;i--) {
+    positionStar(star,drift-i*.0175,Math.max(0,t-i*.025));
+    ctx.lineTo(star.x,star.y);
+  }
+  ctx.strokeStyle='#ffae71';ctx.globalAlpha=(1-t)*.22;ctx.lineWidth=7;ctx.stroke();
+  ctx.strokeStyle='#ffe1a0';ctx.globalAlpha=(1-t)*.89;ctx.lineWidth=1.6;ctx.stroke();
+}
+
 function drawStars(now) {
   if(!stars.length || (state!=='idle'&&state!=='charging')) return;
   const chargeDuration=nextStateAt-stateSince;
   const lead=Math.max(0,chargeDuration-700);
   const chargeProgress=state==='charging'?clamp((now-stateSince-lead)/700,0,1):0;
   const drift=reduced.matches?0:now*.001;
-  for(let i=0;i<stars.length;i++) {
-    const s=stars[i], pull=chargeProgress**2;
-    s.x=mix(s.bx+(drift?Math.sin(drift*1.24+s.phase)*5:0),holeX,pull);
-    s.y=mix(s.by+(drift?Math.cos(drift*1.17+s.phase)*6:0),holeY,pull);
+  for(const star of stars) {
+    if(chargeProgress&&drift) drawStarTrail(star,drift,chargeProgress);
+    else positionStar(star,drift,0);
   }
   if(options.soft) buildRoute();
   ctx.globalAlpha=(1-chargeProgress)*.6;
@@ -1232,13 +1644,6 @@ function drawStars(now) {
     const radius=(color===1?61+wave*7:color===2?51:41)*(1-chargeProgress*.45);
     ctx.globalAlpha=1-chargeProgress;
     ctx.drawImage(starsprites[color],s.x-radius/2,s.y-radius/2,radius,radius);
-    if(state==='charging'&&drift) {
-      const dash=chargeProgress*(1-chargeProgress)*36;
-      ctx.strokeStyle='#ffd9a8';ctx.lineWidth=1;ctx.beginPath();
-      ctx.moveTo(s.x,s.y);
-      ctx.lineTo(s.x+Math.cos(s.phase)*dash,s.y+Math.sin(s.phase)*dash);
-      ctx.stroke();
-    }
     if(color===1) {
       ctx.globalAlpha=.46+wave*.22;
       ctx.strokeStyle='#84e7df';ctx.lineWidth=1;ctx.beginPath();
@@ -1295,6 +1700,77 @@ function positionWand(dt) {
   angleVelocity=(angleVelocity-angularRate*turn*dt)*angularDecay;
   if(visible&&(oldX!==tipX||oldY!==tipY)) checkSegment(oldX,oldY,tipX,tipY,paintTime,false);
 }
+// Use the SVG's coordinate system so the trails follow the brass dial on resize.
+function drawPortal(now) {
+  if(reduced.matches) return;
+  const age=now-stateSince;
+  const charge=state==='charging'?age/(nextStateAt-stateSince):0;
+  const intensity=state==='reveal'?1:charge;
+  ctx.save();
+  ctx.translate(holeX,originY);
+  ctx.scale(scale,scale);
+  ctx.globalCompositeOperation='lighter';
+  // Sparks rise from behind the brim, leaving room for the card in the middle.
+  for(let i=0;i<32;i++) {
+    const t=(now*(.00032+.00008*(i%5))+i*.618)%1;
+    const side=i%2?1:-1;
+    const distance=79+(i*19%41)+Math.sin(i+t*6)*12;
+    const px=side*distance*(1+t*intensity*.39);
+    const py=317-t*(68+i%7*10+intensity*109);
+    const radius=(i%3?7:17)*(1+intensity*.32);
+    ctx.globalAlpha=Math.sin(t*Math.PI)*(.52+intensity*.36);
+    ctx.drawImage(i%3?spark[i%4]:glints[i%4],px-radius/2,py-radius/2,radius,radius);
+  }
+  if(state==='reveal'&&age<1650) {
+    drawComets(age);
+  }
+  ctx.restore();
+}
+
+function drawComets(age) {
+  // Launch on the upstroke. Two reflected arcs meet above the ears.
+  const time=(age-100)/920;
+  if(time<0) return;
+  ctx.translate(0,230);
+  ctx.lineCap='round';
+  for(let side=0;side<2&&time<1.34;side++) {
+    ctx.save();
+    if(side) ctx.scale(-1,1);
+    const color=side?2:1;
+    const fade=clamp(1-(time-1)*3,0,1);
+    ctx.strokeStyle=side?'#ff8fdc':'#64f8ff';
+    for(let i=0;i<=24;i++) {
+      const t=clamp(time-(24-i)*.015,0,1);
+      const angle=Math.PI*(.25-t*.75);
+      const r=203-61*(1-t)**3;
+      const px=r*Math.cos(angle),py=r*Math.sin(angle);
+      if(i) {
+        const strength=i/24;
+        ctx.lineTo(px,py);
+        ctx.globalAlpha=fade*strength*.2;ctx.lineWidth=11*strength;ctx.stroke();
+        ctx.globalAlpha=fade*strength;ctx.lineWidth=2.3*strength;ctx.stroke();
+      }
+      ctx.beginPath();ctx.moveTo(px,py);
+      if(i===24) {
+        ctx.globalAlpha=fade;
+        ctx.drawImage(spark[color],px-38,py-38,76,76);
+        ctx.drawImage(glints[0],px-20,py-20,40,40);
+      }
+    }
+    ctx.restore();
+  }
+  const burst=(time-1)*1.5;
+  if(burst<0||burst>=1) return;
+  ctx.translate(0,-203);
+  ctx.globalAlpha=(1-burst)**2;
+  ctx.drawImage(glints[0],-72,-48,144,96);
+  for(let i=0;i<24;i++) {
+    const angle=i*tau/24;
+    const radius=(1-(1-burst)**3)*(i%2?77:43);
+    ctx.drawImage(glints[i%4],Math.cos(angle)*radius-8,Math.sin(angle)*radius*.56-8,16,16);
+  }
+}
+
 function drawInvocation(now) {
   if(reduced.matches) return;
   const charging=state==='charging', revealing=state==='reveal', hiding=state==='hiding';
@@ -1322,7 +1798,7 @@ function drawInvocation(now) {
     }
     ctx.restore();
   }
-  const energy=charging?clamp(age/700,0,1):revealing?Math.exp(-age/490):hiding?Math.exp(-age/340)*.46:.28;
+  const energy=charging?clamp(age/(nextStateAt-stateSince),0,1):revealing?Math.exp(-age/490):hiding?Math.exp(-age/340)*.46:.28;
   if(energy<.015) return;
   const radius=clamp(124*scale,52,180);
   const orbit=charging?radius*mix(1.43,.67,energy):radius;
@@ -1424,17 +1900,152 @@ function drawWand(dt,now) {
   ctx.fillStyle='#fff9eb';ctx.beginPath();ctx.arc(0,0,2.2,0,tau);ctx.fill();
   ctx.restore();
 }
+let gazeX=0, gazeY=0;
+function updateGaze(dt) {
+  let x=0, y=0;
+  if(visible && state==='reveal' && !reduced.matches) {
+    // Follow the tip in the moving head's coordinates, independently of blinking.
+    const tip=new DOMPoint(tipX,tipY).matrixTransform(face.getScreenCTM().inverse());
+    const dx=tip.x-300, dy=tip.y-243;
+    // A soft limit keeps diagonal glances inside the same ellipse as horizontal ones.
+    const distance=Math.hypot(dx,dy,74);
+    x=2.9*dx/distance;
+    y=2.35*dy/distance;
+  }
+  const follow=reduced.matches?1:1-Math.exp(-19*dt);
+  gazeX=mix(gazeX,x,follow);
+  gazeY=mix(gazeY,y,follow);
+  pupils.setAttribute('transform','translate('+gazeX.toFixed(2)+' '+gazeY.toFixed(2)+')');
+}
+
+const ears = [
+  {node:leftEar, side:-1, stiffness:135, angle:0, speed:0},
+  {node:rightEar, side:1, stiffness:100, angle:0, speed:0}
+];
+// Hit-test painted SVG paths so the brim, head and moving ears occlude each other.
+// Pointer capture on touch screens makes event.target alone unreliable.
+function brushEars(px,py) {
+  if(reduced.matches || (state!=='idle' && state!=='reveal') || sneezeAt) return;
+  const dx=px-inputX, dy=py-inputY;
+  const steps=Math.min(12,Math.ceil(Math.hypot(dx,dy)/Math.max(7,14*scale)));
+  for(let i=1;i<=steps;i++) {
+    const node=document.elementFromPoint(inputX+dx*i/steps,inputY+dy*i/steps)?.closest('.ear-lean');
+    if(!node || node.getAnimations().length) continue;
+    const side=node===leftEar?-1:1;
+    // Keep the existing spring (rotate) underneath this quick double flick (transform).
+    node.animate([0,17,-10,12,-5,3,0].map((angle,i)=>({
+      transform:`rotate(${angle*side}deg) scaleY(${i===1 ? .86 : i===3 ? .92 : 1})`,
+      easing:'ease-in-out'
+    })),{duration:570,id:'ear-flick'});
+    sound('ear-flick',side);
+  }
+}
+
+let turn=0, nod=0, cuddle=0;
+let lastStroke=0, strokeLength=0, happyUntil=0, nextChirpAt=0;
+
+let sneezePending=false, sneezeAt=0, lastTickle=0, tickleDistance=0;
+const muzzle=rabbit.querySelector('.muzzle');
+
+function tickleNose(px,py,now) {
+  const local=muzzle.getScreenCTM().inverse();
+  const a=new DOMPoint(inputX,inputY).matrixTransform(local);
+  const b=new DOMPoint(px,py).matrixTransform(local);
+  const near=p=>Math.hypot((p.x-300)/17,(p.y-256)/13)<1;
+  if(!near(a)||!near(b)) {tickleDistance=0;return;}
+  if(now-lastTickle>350) tickleDistance=0;
+  lastTickle=now;
+  tickleDistance+=Math.hypot(b.x-a.x,b.y-a.y);
+  if(tickleDistance<18) return;
+  tickleDistance=0;
+  nextStateAt+=now+1100-Math.max(now,happyUntil);
+  happyUntil=0;
+  sneezeAt=now+420;
+  sneezePending=true;
+  rabbit.classList.remove('content');
+  rabbit.classList.add('sneezing');
+  sound('inhale');
+}
+
+function sneeze() {
+  sound('sneeze');
+  if(reduced.matches) return;
+  for(let i=0;i<30;i++) {
+    const side=i%2?1:-1;
+    emitGlint(holeX+side*random(80,132)*scale,holeY-8*scale,
+      side*random(50,280)*scale,-random(150,520)*scale,
+      random(.72,1.35),random(25,57)*scale,i%3,true);
+  }
+  emitHatBurst(false);
+}
+
+function strokeHead(px,py,now) {
+  if(sneezeAt||now>=nextStateAt) return;
+  tickleNose(px,py,now);
+  const local=skull.getScreenCTM().inverse();
+  const start=new DOMPoint(inputX,inputY).matrixTransform(local);
+  const end=new DOMPoint(px,py).matrixTransform(local);
+  const onCrown=p=>Math.hypot((p.x-300)/54,(p.y-210)/25)<1;
+  if(!onCrown(start)||!onCrown(end)) {strokeLength=0;return;}
+  if(now-lastStroke>260) strokeLength=0;
+  lastStroke=now;
+  strokeLength+=Math.abs(end.x-start.x);
+  if(strokeLength>=16 && now<nextStateAt) {
+    // Extend only the uncovered part of the pause, leaving the reveal animation clock alone.
+    const pauseFrom=Math.max(now,happyUntil);
+    happyUntil=now+1200;
+    nextStateAt+=happyUntil-pauseFrom;
+    if(now>=nextChirpAt) {
+      sound('content');
+      nextChirpAt=now+1600;
+    }
+    strokeLength=0;
+  }
+}
+
 function updateRabbit(dt) {
-  const target=visible&&!reduced.matches?clamp((tipX-holeX)/Math.max(1,width*.39),-1,1)*11:0;
-  leanVelocity+=(target-lean)*95*dt;
-  leanVelocity*=Math.exp(-9*dt); lean+=leanVelocity*dt;
-  leftEar.style.rotate=lean.toFixed(2)+'deg';
-  rightEar.style.rotate=(lean*.8).toFixed(2)+'deg';
-  if(state==='reveal') {
-    const gazeX=visible?clamp((tipX-holeX)/100,-1,1)*3:0;
-    const gazeY=visible?clamp((tipY-(holeY-125*scale))/100,-1,1)*3:0;
-    const transform='translate('+gazeX.toFixed(1)+' '+gazeY.toFixed(1)+')';
-    leftPupil.setAttribute('transform',transform); rightPupil.setAttribute('transform',transform);
+  const raised=state==='reveal'||state==='hiding';
+  if(raised) updateGaze(dt);
+  if(sneezeAt) {
+    if(sneezePending && paintTime>=sneezeAt) {sneezePending=false;sneeze();}
+    if(paintTime>=sneezeAt+680) {
+      rabbit.classList.remove('sneezing');
+      sneezeAt=0;
+    }
+  }
+  const happy=state==='reveal'&&paintTime<happyUntil;
+  rabbit.classList.toggle('content',happy);
+  cuddle=reduced.matches||!raised?0:mix(cuddle,happy?1:0,1-Math.exp(-9*dt));
+
+  // The eyes lead. Tilt at the neck and slide the features slightly over the cheek contour.
+  const tracking=visible&&!reduced.matches;
+  const dx=(tipX-holeX)/scale, dy=(tipY-holeY)/scale+130;
+  const distance=Math.hypot(dx,dy,135);
+  const targetX=tracking&&state==='reveal'?dx/distance:0;
+  const targetY=happy&&!reduced.matches?-.85:tracking&&state==='reveal'?dy/distance:0;
+  const follow=reduced.matches?1:1-Math.exp(-7*dt);
+  const previous=turn;
+  turn=mix(turn,targetX,follow);
+  nod=mix(nod,targetY,follow);
+  if(raised||previous!==0||nod!==0) {
+    if(!raised) turn=nod=0;
+    rabbit.style.translate=(turn*4)+'px '+(cuddle*2)+'px';
+    head.setAttribute('transform',`translate(${3*turn} ${3*nod}) rotate(${7*turn} 300 269)`);
+    face.setAttribute('transform',`translate(${5*turn} ${3*nod})`);
+  }
+
+  // Counter the initial head movement, then let each ear settle at its own rate.
+  const idleLean=tracking?clamp((tipX-holeX)/Math.max(1,width*.39),-1,1)*11:0;
+  const lag=(turn-previous)/Math.max(dt,.001);
+  for(const ear of ears) {
+    const lean=turn*4+ear.side*nod*7-clamp(lag*2,-14,14);
+    const target=raised?mix(lean,ear.side*88,cuddle):idleLean;
+    ear.speed+=(target-ear.angle)*ear.stiffness*dt;
+    ear.speed*=Math.exp(-10*dt);
+    ear.angle+=ear.speed*dt;
+    if(reduced.matches) ear.angle=ear.speed=0;
+    ear.node.style.scale='1 '+(1-.24*cuddle).toFixed(3);
+    ear.node.style.rotate=ear.angle.toFixed(2)+'deg';
   }
 }
 function setHover(next) {
@@ -1448,6 +2059,10 @@ function input(event, hit=true) {
     trailCount=0;wandPreviousX=px;wandPreviousY=py;wandParticleCarry=0;tipX=px;tipY=py;tipVX=tipVY=angleVelocity=0;
     handleAngle=restAngle();
     initialized=true;
+  }
+  if(active && event.type==='pointermove') {
+    brushEars(px,py);
+    if(state==='reveal') strokeHead(px,py,performance.now());
   }
   if(hit) checkSegment(active?inputX:px,active?inputY:py,px,py,performance.now());
   inputX=px;inputY=py;visible=true;
@@ -1487,11 +2102,12 @@ function frame(now) {
   updateRabbit(dt);
   if(state==='reveal') {
     const elapsed=now-stateSince;
-    timer.setAttribute('width',cardTimerWidth*clamp(1-elapsed/revealTime,0,1));
+    const remaining=nextStateAt-Math.max(now,happyUntil,sneezeAt?sneezeAt+680:0);
+    timer.setAttribute('width',cardTimerWidth*clamp(remaining/revealTime,0,1));
     if(finalePending&&elapsed>=245) {finalePending=false;emitFinale();}
   }
   ctx.clearRect(0,0,width,height);
-  drawAtmosphere(now);drawInvocation(now);drawStars(now);drawTipTrail(now);drawParticles(dt);drawDove(now);drawWand(dt,now);
+  drawAtmosphere(now);drawPortal(now);drawInvocation(now);drawStars(now);drawTipTrail(now);drawParticles(dt);drawDove(now);drawWand(dt,now);
   requestAnimationFrame(frame);
 }
 const scaleField=byId('scale'), customField=byId('custom-scale'), modeField=byId('mode');
@@ -2409,11 +3025,11 @@ stage.dataset.mode=options.mode;
 refreshSavedSets();syncFields();syncSound();renderHistory();resize();idle(performance.now());
 byId('start-button').addEventListener('click',()=>{
   started=true;startDialog.close();stage.focus();
+  requestAnimationFrame(frame);
   if(!muted) unlockAudio();
 });
 startDialog.addEventListener('cancel',event=>event.preventDefault());
 startDialog.showModal();
-requestAnimationFrame(frame);
 })();
 </script>
 </body>
